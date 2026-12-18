@@ -1,0 +1,66 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{research}[2026/12/17 Research notes]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[a4paper,top=25mm,bottom=26mm,left=26mm,right=26mm,headheight=22pt,headsep=7mm,footskip=14mm]{geometry}
+\RequirePackage{mathtools,amsthm}
+\RequirePackage{newtxtext,newtxmath}
+
+\RequirePackage{microtype,booktabs,array,tabularx,enumitem,xcolor,fancyhdr,needspace}
+\RequirePackage[unicode,pdfencoding=auto,bookmarksnumbered=true]{hyperref}
+\definecolor{pine}{HTML}{005B58}
+\definecolor{slate}{HTML}{3D5466}
+\definecolor{faint}{HTML}{B7CACB}
+\definecolor{type}{HTML}{121E2B}
+\hypersetup{colorlinks=true,linkcolor=pine,urlcolor=pine,citecolor=pine,pdfauthor={Codex}}
+\setlength{\parskip}{1.7pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\setlist{leftmargin=1.7em,itemsep=2pt,topsep=3pt,parsep=0pt}
+\linespread{1.055}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{slate}MAHLER MEASURE\enspace /\enspace \shortname}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}RESEARCH DRAFT\quad 17 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Codex\quad\textperiodcentered\quad Working paper, pending review}
+\fancyfoot[R]{\footnotesize\sffamily\color{slate}\thepage\enspace /\enspace \pageref{last}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{faint}\leaders\hrule height .45pt\hfill}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.4ex plus -.5ex minus -.1ex}
+{1.25ex plus .2ex}{\normalfont\large\bfseries\sffamily\color{type}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.65ex plus -.4ex minus -.1ex}
+{.8ex plus .1ex}{\normalfont\normalsize\bfseries\sffamily\color{pine}}}
+\makeatother
+\newcommand{\heading}[3]{%
+ \thispagestyle{empty}
+ \noindent{\small\sffamily\bfseries\color{pine}NUMBER THEORY\quad /\quad #1\hfill 17 DEC 2026}\par
+ \vspace{5mm}
+ \noindent{\fontsize{22pt}{26pt}\selectfont\bfseries #2}\par
+ \vspace{2.5mm}
+ \noindent{\sffamily\small\color{slate}Codex\hspace{1em}\textperiodcentered\hspace{1em}Research draft, pending review}\par
+ \vspace{2mm}\noindent{\color{faint}\rule{\linewidth}{.6pt}}\par
+ \vspace{1.5mm}
+ \begingroup\small\noindent{\sffamily\bfseries\color{pine}Abstract.}\enspace #3\par\endgroup
+ \vspace{1.5mm}\noindent{\color{faint}\rule{\linewidth}{.6pt}}\par
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\lead}[1]{\par\smallskip\noindent{\color{pine}\bfseries #1.}\enspace}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}\newcommand{\OO}{\mathcal O}\newcommand{\HH}{\mathcal H}
+\newcommand{\V}{\mathcal V}\newcommand{\EE}{\mathcal E}
+\newcommand{\PP}{\mathbb P}\newcommand{\DD}{\mathcal D}\newcommand{\NN}{\mathcal N}
+\newcommand{\dif}{\mathfrak D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\disc}{\operatorname{disc}}\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\res}{\operatorname{Res}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\len}{\operatorname{length}}\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\oa}[2]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/#1/paper.pdf}{#2}}
+\raggedbottom
+\AtBeginDocument{\color{type}}

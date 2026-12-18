@@ -1,0 +1,78 @@
+\section{A finite list of polynomials for bounded measure}
+We give the specialization argument including the control of exponents later needed for counting. For a free abelian lattice $L$ of finite rank, write $[F]_\psi$ for the substitution induced on a Laurent polynomial by an integral linear map $\psi:L\to\Z^s$. We use two facts.
+
+\begin{enumerate}
+ \item If $\psi_i$ have no bounded relations, meaning every fixed nonzero $v\in L$ satisfies $\psi_i(v)\ne0$ for all large $i$, then $M([F]_{\psi_i})\to M(F)$ for each fixed nonzero $F$. This is the Boyd--Lawton theorem, including the version for maps to varying lattices \cite{BGMP}. Equivalently, choose one-dimensional maps on the targets retaining all the nonzero images of vectors of norm at most $i$, with the measure changed by at most $1/i$, by the ordinary one-dimensional specialization theorem. Then apply that theorem again. Only finitely many polynomials at a time are needed.
+ \item For fixed coprime integral Laurent polynomials $U,V$ and maps $\psi_i$ as above, the gcd of $[U]_{\psi_i},[V]_{\psi_i}$ is extended cyclotomic for large $i$. Indeed no coefficients of a given polynomial merge for large $i$, so the two contents have gcd one. A common nonconstant factor of positive measure would specialize further to a primitive polynomial of positive measure in one variable, by choosing a generic univariate substitution as in the first fact. Thus there would be a common non-torsion zero. By Bombieri--Masser--Zannier \cite[Theorem 2.2]{ASZ}, the resulting univariate map on $L$ has a nonzero relation bounded solely in terms of $U,V$. Choose the further substitution to preserve all nonzero images up to this fixed bound, a contradiction. Here the common factor is taken irreducible and primitive before specialization. Coprimality over $\Q$ implies geometric coprimality by conjugation. The multivariate Kronecker theorem then gives the claim.
+\end{enumerate}
+
+\begin{lemma}\label{le:list}
+For a fixed $T$, there is a finite list of polynomials $U\in\nr$ with $M(U)\le T$ in $\nrank U$ variables with the following property. Every $P\in\nr$ with $M(P)\le T$ is obtained, up to a unit, from a nonzero monomial substitution of a member of the list by removing precisely its extended cyclotomic factors. In one variable the substituting exponents can all be chosen of modulus $O_T(d)$ for $d=\deg P\ge1$.
+\end{lemma}
+
+\begin{proof}
+We show that any infinite sequence $P_i$ of this type has an infinite subsequence obtained in this way from one polynomial with a common exponent bound in the univariate case. This suffices: exhaust the countable set of possible input polynomials by finite lists and let the allowed exponent constant increase to infinity. A counterexample for each list and constant would contradict the subsequence assertion.
+
+We may discard units and assume that the number of output variables is always one or always larger than one. By the entropy theorem \cite[Theorem 1]{SQ}, since $\HH(P_i,P_i^*)=m(P_i)$, write
+\begin{equation}\label{eq:pres}
+            P_i/P_i^*=A_i/B_i,\qquad
+            \Len(A_i)+\Len(B_i)\le K(T)
+\end{equation}
+with integral Laurent polynomials. In one variable we may arrange that the exponents of $A_i,B_i$ have modulus at most $2K(T)d_i$ for $d_i=\deg P_i$, normalized at zero. In fact split the combined support at each gap greater than $2d_i$. In the identity $A_iP_i^*-B_iP_i=0$, terms from different blocks cannot interact. Each nonempty block gives the same quotient and contains terms of both polynomials. Take one block and shift it to start at zero.
+
+Pass to a subsequence with fixed lists of nonzero coefficients. Use a different variable for each term of the two lists, giving two fixed linear forms on a lattice $\Z^a$, and represent $A_i,B_i$ by maps from this lattice to the output lattices. Pass to a diagonal subsequence on which every fixed vector is either mapped to zero eventually or mapped to a nonzero vector eventually. The vectors eventually mapped to zero form a saturated sublattice $L_0$. Since it is finitely generated, all remaining maps factor through $L=\Z^a/L_0$ after discarding finitely many indices. The induced maps $\psi_i$ on $L$ have no bounded relations. In one variable the images of any fixed basis are still $O(d_i)$ as they are fixed integer combinations of the original exponents.
+
+Project the two forms onto $L$ and remove their gcd there, giving coprime $U,V$. The substitution of the removed factor never vanishes since neither output in \eqref{eq:pres} does. In the Laurent ring of $L$,
+\[
+                              UU^*=VV^*.
+\]
+Indeed this identity holds after all the remaining substitutions by \eqref{eq:pres}, and the finitely many exponents on both sides are eventually separated. Coprimality implies $U\mid V^*$ and $V^*\mid U$, so $V$ is associated to $U^*$ and $U\in\nr$. The second fact above and \eqref{eq:pres} now give
+\[
+                 [U]_{\psi_i}=C_i P_i
+\]
+with $C_i$ extended cyclotomic. Since $P_i$ is coprime to its reciprocal, these are precisely the extended cyclotomic factors. By the first fact $M(U)=\lim_i M(P_i)\le T$. Translate the support of $U$ to contain zero and take coordinates in the saturation of the group generated by its support. This is a direct summand of $L$, so coprimality and the measure are preserved, as is the exponent bound. The new number of variables is $\nrank U$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Apply Lemma~\ref{le:list} and use the fact that a monomial substitution cannot increase length. In one variable the width bound follows because the input support ranges over a fixed finite list.
+\end{proof}
+
+\section{Accumulation points}
+\begin{proof}[Proof of Theorem~\ref{th:top}]
+Take a convergent sequence of distinct values $M(P_i)$ in $\spc_r$. Use the subsequence construction in the proof of Lemma~\ref{le:list}, retaining the maps with no bounded relations and writing $q=\nrank U$. Then
+\[
+    M(P_i)\longrightarrow M(U),\qquad
+          r\le\nrank P_i\le \nrank [U]_{\psi_i}\le \operatorname{rank}\psi_i\le q.
+\]
+If $\operatorname{rank}\psi_i=q$, integration in the target pulls back Haar measure to give $M(P_i)=M(U)$, since the torus map onto the input torus is surjective. At most one of the distinct values has this property. Therefore $q\ge r+1$. If the $P_i$ are irreducible, so is $U$: each nonunit factor of $U$ has positive measure by coprimality to $U^*$ and Kronecker's theorem. Each would still have positive measure after all sufficiently late substitutions. Two such factors are impossible in $C_iP_i$. This proves both inclusions and closedness.
+
+Conversely take any $U\in\nr$ in several variables and use one-dimensional maps with no bounded relations. For all late indices the common factors of the images of $U,U^*$ are extended cyclotomic by the second fact above. Remove these factors to obtain a one-variable polynomial in $\nr$ of the same measure, converging in measure value to $M(U)$. The assertion about derived sets follows by induction from the inclusions and \eqref{eq:boyd}.
+\end{proof}
+
+\lead{Smallest limit point}
+In particular the smallest limit point problem for nonreciprocal irreducibles is reduced, for a lower bound, to measuring genuinely multivariate nonreciprocal irreducibles. The candidate is $\rho=M(1+x+y)$ \cite{Voutier}. Theorem~\ref{th:rank} bounds the dimensions to be examined at $M\le\rho$. The much larger class allowing arbitrary reciprocal factors requires additional care. For example a fixed nonreciprocal factor could be multiplied by a sequence of reciprocal factors tending to measure one if the general Lehmer conjecture were false.
+
+\section{Counting by degree}
+\begin{proof}[Proof of Theorem~\ref{th:count}]
+The upper bound follows from Lemma~\ref{le:list}. For each polynomial on the finite list there are $O_T(d^q)$ choices of the exponent vector, $q=\nrank U$, and after removing the extended cyclotomic factors there is at most one normalized output. The case $T=1$ has only the constant one.
+
+For the lower bound let $U$ have dimension $q=r_{<}(T)>0$ and measure strictly below $T$; the case $q=0$ is immediate. Work in $q$ variables as in Lemma~\ref{le:list}. For $v\in\Z^q$ write $U_v=U(z^{v_1},\ldots,z^{v_q})$. For all $v$ outside finitely many proper rational hyperplanes we have $M(U_v)<T$, $U_v\ne0$, and $\gcd(U_v,U_v^*)$ cyclotomic. These uniform assertions follow from the two facts at the start of Section 3 by contradiction, taking vectors avoiding more and more bounded relations. Remove the cyclotomic part of $U_v$ to get the normalized $P_v\in\nr$. For $\|v\|_\infty\le c(U)d$ with $c(U)>0$ small, the width of $U_v$ is at most $d$. Hence $\gg_U d^q$ vectors qualify.
+
+We check that the number giving the same $P_v$ is bounded. Enlarge the exceptional hyperplane list so that distinct members of $\supp U-\supp U$ have distinct scalar products with every admitted $v$. If $P_w=P_v$, then
+\begin{equation}\label{eq:equal}
+                 U_w U_v^*=\pm z^a U_w^* U_v
+\end{equation}
+for some integer $a$. Fix $v$. On expanding \eqref{eq:equal}, partition the finitely many labelled terms on the two sides by equality of their exponents. There are boundedly many partitions and signs. For each one the equalities are affine linear equations in $(w,a)$. If two solutions with the same partition differ by $(b,c)$, then
+\[
+             U(z^w Y^b) U_v^*
+                  =\pm z^a Y^c U^*(z^w Y^b) U_v
+\]
+as a Laurent polynomial identity in $z,Y$, because the new exponents in $Y$ agree within each block. Here $z^wY^b$ denotes the vector of monomials. Eliminate the fixed ratio involving $U_v$ by \eqref{eq:equal}. The separation condition on $w$ lifts the resulting identity to independent variables $X$:
+\[
+                U(XY^b)U^*(X)=Y^c U^*(XY^b)U(X).
+\]
+Indeed the support in $X$ lies in $\supp U-\supp U$. Coprimality implies $U(X)\mid U(XY^b)$ in the Laurent ring with $Y$ adjoined. Comparing widths in every $X$ coordinate shows the quotient depends only on $Y$: the two supports in $X$ coincide. Comparing individual coefficients then gives $b\cdot u$ constant on $\supp U$, whence $b=0$ by full dimension and also $c=0$. Thus each partition and sign produces at most one $w$. This proves the required multiplicity bound. Closedness and the dimension bound now give the last assertion of the theorem.
+\end{proof}
+
+\lead{The reciprocal obstruction}
+For a reciprocal irreducible $P$, the quotient $P/P^*$ is a unit. Every nonconstant direction disappears in Theorem~\ref{th:rank} after removing the gcd. One needs another integral $Q$ with $P\nmid Q$ and $\HH(P,Q)$ controlled to apply the argument of \cite{SQ}. This remains the main issue for the general Lehmer problem.

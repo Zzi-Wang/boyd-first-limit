@@ -1,0 +1,130 @@
+\section{The first unequal layer}
+In the first alternative $F_0=G_0=A$ and $j\ge1$ is least with $F_j\ne G_j$. Define
+\[
+             d=(F_j-G_j)/A,\qquad m=\ell-\log|A|,\qquad
+             x=\ars(|d|/4),\qquad u=m-x .
+\]
+Here $m,x,u$ are functions of $Y$. The notation $m(P)$ always refers to the integrated logarithmic measure. In these coordinates $D_w=t^j d$, so $d$ is not a scalar times a monomial. Apart from null sets all these functions are defined and $d\ne0$.
+
+Normalize the analytic functions of the previous section by setting $f=hF/A$, $g=hG/A$. Then $f_0=g_0=1$, their sup norms are at most $M=e^m$, and $f/g=F/G$ has formal expansion
+\[
+                   f/g=1+d t^j+\cdots .
+\]
+Applying \eqref{eq:Wiener} to $f_j-g_j=d$ gives $|d|\le4\sinh m$. In particular $u\ge0$ and
+\begin{equation}\label{eq:cost}
+                   m(P)=m(A)+\int x+\int u .
+\end{equation}
+
+\begin{lemma}\label{le:three}
+Let $A,D$ be nonzero integral Laurent polynomials and suppose every vertex coefficient of $A$ is $\pm1$. If $D/A$ is not a scalar times a monomial and
+\begin{equation}\label{eq:three}
+                m(A)+\int\ars(|D/A|/4)<0.325,
+\end{equation}
+then $D/A$ is the sum of two distinct signed monomials.
+\end{lemma}
+\begin{proof}
+First work in one variable $z$. After shifting $A,D$ separately, and changing signs if necessary, suppose $A(0)=1,D(0)\ge1$. Expand $R=D/A$ as an integral power series. For $\tau>0$ let
+\[
+                     E(\tau)=\exp\int\log(|A|^2+\tau|D|^2).
+\]
+We have
+\begin{equation}\label{eq:varform}
+          E(\tau)=\inf_{h(0)=1}\big(\|hA\|_2^2+\tau\|hD\|_2^2\big)
+\end{equation}
+over bounded analytic multipliers on the disk. The lower bound follows by Jensen. For the upper bound majorize $\frac12\log(|A|^2+\tau|D|^2)$ by a real trigonometric polynomial $v$ with mean arbitrarily close, first truncating from below. The multiplier $\exp(-2\sum_{k>0}\widehat v(k)z^k)$ has the required constant coefficient and modulus $\exp(\widehat v(0)-v)$.
+
+Put $q=hA$, so $q_0=1$ and $hD=qR$. Unless $R$ is a binomial with both nonzero coefficients of modulus one, we claim
+\begin{equation}\label{eq:threebd}
+             E(\tau)\ge 1+\tau+\frac{2\tau+\tau^2}{1+3\tau+\tau^2}
+                     =\frac{1+6\tau+5\tau^2+\tau^3}{1+3\tau+\tau^2}.
+\end{equation}
+When $D(0)\ge2$ the constant terms suffice. For $D(0)=1$, write $R=1+c z^a+\cdots$ with $a>0$ the next index. Minimizing $|q_a|^2+\tau|q_a+c|^2$ gives $\tau|c|^2/(1+\tau)$, which suffices if $|c|\ge2$. Otherwise there is a third term $e z^b$ with $b>a$ and $|e|\ge1$. If $b\ne2a$, the coefficients $q_b,q_{b-a}$ are distinct from $q_0,q_a$. Their squared moduli together with $\tau|q_b+c q_{b-a}+e|^2$ contribute at least $\tau/(1+2\tau)$. Together with $\tau/(1+\tau)$ this proves \eqref{eq:threebd}. If $b=2a$, minimizing first in $q_b$ leaves
+\[
+                 |q_a|^2+\tau|q_a+c|^2+
+                           \frac{\tau}{1+\tau}|c q_a+e|^2 .
+\]
+The minimum is
+\[
+              \frac{\tau}{1+\tau}+
+              \frac{\tau(1+\tau)}{1+3\tau+\tau^2}
+                         \left|e-\frac{\tau}{1+\tau}\right|^2 .
+\]
+It is smallest for $e=1$ and then gives exactly the fraction in \eqref{eq:threebd}.
+
+Average $\tfrac12\log E(\tau)$ for $\tau=1/(16\sin^2\theta)$ with $\theta$ uniform on $[0,\pi/2]$. The identity
+\[
+                \tfrac12\operatorname{avg}_{\theta}\log(1+a\tau)
+                      =\ars(\sqrt a/4)\qquad(a>0)
+\]
+follows by factoring the quadratic expression in $e^{2i\theta}$ or differentiating. The average is precisely the left side of \eqref{eq:three}. The rational function in \eqref{eq:threebd} gives a lower bound exceeding $0.325$ by the calculation in Section~\ref{se:bounds}. This proves the one-variable claim.
+
+In several variables take substitutions $Y=(z,z^n,\ldots,z^{n^{s-1}})$ with $n\to\infty$. They separate any fixed finite set of exponents eventually and the least coefficient of $A$ is a vertex coefficient. The same integral converges: for fixed $\tau$ apply Boyd--Lawton to $AA^*+\tau DD^*$. Its average log is bounded below by $2m(A_{\rm sub})\ge0$ and above by $\log(\|A\|_1^2+\tau\|D\|_1^2)$ with coefficient lengths here. This is an integrable majorant in $\theta$. Thus every sufficiently late ratio is a signed binomial. The two exponents must be the differences of the respective least and greatest exponents of $D,A$. These come from fixed vectors after a subsequence, as do their signs. The identity after clearing $A$ lifts by separation of finite supports. This proves the lemma.
+\end{proof}
+
+Apply the lemma to $D=F_j-G_j$. There are signed monomials $b_1,b_2$ in $Y$ with distinct exponents such that
+\begin{equation}\label{eq:bin}
+             d=b_1+b_2=b_1(1+X),\qquad X=b_2/b_1 .
+\end{equation}
+The variable $X$ is uniform on the circle. Write
+\[
+ \begin{gathered}
+       p=|d|/4=\sinh x,\qquad c_x=\cosh x,\qquad 0\le p\le1/2,\\
+       s=\sinh m,\qquad c=\cosh m .
+ \end{gathered}
+\]
+We will use the small remaining amount
+\begin{equation}\label{eq:slack}
+            m(A)+\Delta<0.013,\qquad
+            \Delta=\int u,\qquad \int x>0.31017 .
+\end{equation}
+This follows from \eqref{eq:cost}, $\cm<0.323067$ and Section~\ref{se:bounds}.
+
+\section{Clearing intermediate coefficients}
+Write
+\[
+                  \phi=\frac{f-1}{M-f/M},\qquad
+                  \psi=\frac{g-1}{M-g/M}.
+\]
+They vanish at zero and have sup norm at most one. These definitions apply almost everywhere since $m>0$ when $d\ne0$. The identity
+\[
+       f/g-1=\frac{2s(\phi-\psi)}{(1+\phi/M)(1+M\psi)}
+\]
+shows that $\phi-\psi$ starts at $j$. Set
+\[
+       U=(\phi-\psi)/(2t^j),\quad V=(\phi+\psi)/2,\quad
+       a=|U_0|=p/s,\qquad \delta=\sqrt{1-a^2}.
+\]
+Then $\|U\|_\infty\le1$ and $\|U\|_2^2+\|V\|_2^2\le1$ by the parallelogram identity, so $\|V\|_2\le\delta$.
+
+\begin{lemma}\label{le:inter}
+All coefficients of $f/g$ at $j+1,\ldots,2j-1$ vanish identically as rational functions of $Y$.
+\end{lemma}
+\begin{proof}
+Suppose $E$ is the first nonzero coefficient there, at $j+k$, $1\le k<j$. Then
+\[
+                  A E=F_{j+k}-G_{j+k}-d G_k
+\]
+is a nonzero integral Laurent polynomial. Comparing coefficients at $k$ after dividing the displayed identity above by $t^j$ gives
+\[
+                  U_k=E/(4s)+U_0\{2cV_k+(V^2)_k\}.
+\]
+We have $|U_k|\le\delta^2$ by \eqref{eq:Wiener}. Also
+\[
+      |2c V_k+(V^2)_k|\le 2c|V_k|+\delta^2-|V_k|^2\le 2c\delta ,
+\]
+since $V_0=0$. Using $s-p\le u c$ we obtain
+\begin{align*}
+     |E|&\le4s(\delta^2+2ca\delta)
+           \le 8 c\sqrt u(\sqrt u+\sqrt{2p c}).
+\end{align*}
+Indeed $s\delta^2\le2(s-p)$ and $p^2\delta^2\le2p(s-p)$. Since $c\le e^u c_x$, $\int c_x\le1+\frac12\int p^2=17/16$ and $\int p=1/\pi$, Jensen's inequality and Cauchy--Schwarz imply
+\[
+ \begin{split}
+ e^{-m(A)}\ \le\ \exp\int\log|E|
+ &\le 8\sqrt\Delta\,e^{3\Delta/2}\frac{17}{16}
+       \left(\sqrt\Delta+\sqrt{\frac{2\sqrt{5/4}}{\pi}}\right)\\
+ &<0.96<e^{-0.013}.
+ \end{split}
+\]
+This contradicts \eqref{eq:slack}.
+\end{proof}

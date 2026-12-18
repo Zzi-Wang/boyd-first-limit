@@ -1,0 +1,51 @@
+\section{Removing the extraneous noncyclotomic factors}
+Here we use a separate arithmetic input, the theorem of Bombieri--Masser--Zannier in the form \cite[Theorem 2.2]{ASZ}. It allows us to sharpen Theorem~\ref{th:sparse} to control the common multiplier. In this section a cyclotomic polynomial in several variables means a product of extended cyclotomic factors and a signed monomial. Equivalently its logarithmic measure is zero.
+
+\begin{theorem}\label{th:cancel}
+If $P,Q$ are coprime in the integral Laurent ring and $\HHt(P,Q)\le H$, there is a cyclotomic $C$ such that
+\[
+                         \Len(CP)+\Len(CQ)\ll_H 1 .
+\]
+In particular each of $m(P),m(Q)$ separately is zero or bounded below by a positive constant depending only on $H$.
+\end{theorem}
+
+\begin{proof}
+We explain the removal step for a pair $A,B$ of length at most $K$ representing $P/Q$. Write it as a monomial substitution into two Laurent polynomials in $t\le 2K$ variables from a fixed finite list: simply use one variable per term and its original integer coefficient. At any step of the argument write the substitution as
+\[
+                   y_i\longmapsto z^{v_i},\qquad v_i\in\Z^s.
+\]
+We keep the original variables $z$ as output, and decrease the number $t$ of input variables. Remove the common factor of the two input polynomials before substituting, including any common integer content. This leaves a pair $U,V$ from a finite list. Their substitutions remain nonzero, with quotient $P/Q$.
+
+Suppose the two output polynomials have a common nonconstant irreducible factor $D$ with $m(D)>0$. It is primitive, and the pairs $U,V$ are coprime even over $\overline\Q$ in the Laurent ring. The latter follows by taking all conjugates of a common geometric factor, normalized at its first monomial, if one exists. Remove monomial factors to use ordinary polynomials. Substitute further $z=(T,T^n,\ldots,T^{n^{s-1}})$. For large $n$ the specialization of $D$ is primitive with positive measure by Boyd--Lawton (or \cite[Lemma 6]{Var}), so it has a nonzero non-torsion root $\xi_n$. Both specialized outputs vanish there.
+
+By \cite[Theorem 2.2]{ASZ}, for a pair of fixed coprime input polynomials simultaneously vanishing at $(\xi^{a_1},\ldots,\xi^{a_t})$, $\xi\notin\mu_\infty$, there is an integer relation among the $a_i$ with nonzero coefficient vector bounded in terms of the input pair alone. Here $a_i=v_i\cdot(1,n,\ldots,n^{s-1})$. Along an infinite subsequence the same relation works, so it gives an identity
+\[
+                            \sum_i b_i v_i=0 .
+\]
+We may take $b$ primitive. Complete it to an integral basis of $\Z^t$. In the corresponding monomial coordinates one input variable specializes to one. Set that variable equal to one before substitution. The new pair still has nonzero outputs, and the possibilities belong to another finite list since $b$ ranges over a finite set. This decreases $t$.
+
+After a bounded number of steps there are no common nonconstant irreducible factors of positive measure. Remove any common integer content of the outputs. All remaining common factors then have measure zero by the multivariate Kronecker theorem. The two outputs have bounded length because substitution cannot increase length. Unique factorization and coprimality of $P,Q$ give the first assertion up to a common signed monomial. The last assertion follows by the lower bound in terms of the number of terms applied to $CP,CQ$ separately, handling constant multiples of monomials directly.
+\end{proof}
+
+\begin{cor}\label{co:least}
+For a family of noncyclotomic irreducible integer Laurent polynomials of positive width, in arbitrary numbers of variables, the following boundedness conditions are equivalent.
+\begin{enumerate}
+  \item $\inf_R\int\log^+|PR|$ is uniformly bounded, with $R$ ranging over quotients of cyclotomic polynomials.
+  \item $\inf_C\Len(PC)$ is uniformly bounded, with $C$ cyclotomic.
+  \item $\inf_{P\nmid Q}\HHt(P,Q)$ is uniformly bounded, with $Q$ an integer Laurent polynomial.
+\end{enumerate}
+Every one of the three infima must tend to infinity on a sequence of these polynomials with $m(P)\to0$.
+\end{cor}
+\begin{proof}
+For the first assertion implying the second, apply Theorem~\ref{th:cancel} to $PU,V$ after cancelling the common part of $U,V$ in $R=U/V$. No factor of $P$ can cancel against a cyclotomic polynomial. The reverse implication uses $R=C$ and the coefficient norm. The third implies the second directly by Theorem~\ref{th:cancel}.
+
+Suppose $\Len(PC)\le K$. All primitive directions of the extended cyclotomic factors of $C$ occur among differences of exponents of $PC$, up to multiples. Indeed on setting the corresponding monomial equal to a root of unity, the terms of $PC$ cancel in groups on lines parallel to that primitive direction, so at least two exponents are on such a line. There are at most $\binom K2$ directions. In each direction the multiplicity of any individual torsion translate is at most $K-1$: in a monomial coordinate system making the indicated monomial a variable, use the Vandermonde in the distinct exponents on one nonempty line of terms. For each direction $v$ take $N_v$ divisible by all the orders occurring there. The product of the binomials $(1-z^{N_v v})^{K-1}$ over the directions is divisible by $C$ and has length at most $2^{(K-1)\binom K2}$. Take $Q$ to be its quotient by $C$. Then $Q$ is cyclotomic and
+$\HHt(P,Q)=\HHt(CP,CQ)$ is bounded. This gives the third condition. The assertion about divergence follows from Corollary~\ref{co:lehmer} by passing to a subsequence.
+\end{proof}
+
+\lead{Return to the auxiliary-polynomial question}
+In the univariate case it now suffices to produce, from any putative sequence with $m(P)\to0^+$, even one integer polynomial $Q$ per member of a subsequence, not divisible by $P$, for which
+\[
+              \int_{\TT}\log^+|Q/P|=O(1).
+\]
+Indeed adding $m(P)$ gives precisely $\HHt(P,Q)$. This formulation allows the degree and length of $Q$ to grow without restriction. Constructing such a $Q$ in general remains open here.

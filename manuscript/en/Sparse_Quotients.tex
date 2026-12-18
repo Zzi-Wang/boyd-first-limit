@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage{research}
+\newcommand{\shortname}{SPARSE QUOTIENTS AND A LEHMER GAP}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Len}{\operatorname{len}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HHt}{\mathcal H}
+\newcommand{\vt}{\mathcal V}
+\newcommand{\EEa}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\ev}{\mathrm e}
+\hypersetup{pdftitle={Sparse quotients from bounded logarithmic integrals and an application to Lehmer's problem}}
+\begin{document}
+\heading{23}{Sparse quotients from bounded\\ logarithmic integrals}
+{If integer Laurent polynomials $P,Q$ have bounded integral of $\log\max(|P|,|Q|)$ on the unit torus, their quotient is a quotient of two integer Laurent polynomials of bounded coefficient length. The bound is independent of degrees and the number of variables. We prove an entropy lemma for two square-summable sequences whose integer convolutions have a discrete separation property. It also gives a uniform sparse version of Cantor's rationality criterion. Combined with a variance estimate it yields a Lehmer gap for bounded integral of $\log^+|P|$, including a version after cyclotomic adjustments.}
+
+\section{Results}
+Use probability Haar measure on $\TT^s$ and write
+\[
+    \Len(P)=\sum_\nu|P_\nu|,\quad
+    m(P)=\int\log|P|,\qquad
+    \HHt(P,Q)=\int\log\max(|P|,|Q|).
+\]
+All polynomials here are nonzero Laurent polynomials over $\Z$ unless otherwise stated. Bounds are uniform in $s$. The length counts the coefficients with their absolute values.
+
+\begin{theorem}\label{th:sparse}
+For each $H<\infty$ there is a finite $C(H)$ such that
+\begin{equation}\label{eq:repr}
+             \HHt(P,Q)\le H
+        \ \Longrightarrow\
+            P/Q=A/B,\quad \Len(A)+\Len(B)\le C(H).
+\end{equation}
+The polynomials $A,B$ are integral, with arbitrary exponents. In particular a common polynomial factor may be needed to obtain the short representation from a reduced quotient. Conversely the reduced integral representatives of a quotient of length at most $C$ have $\HHt\le\log C$.
+\end{theorem}
+
+For the converse, remove the common factor of the short representatives, using additivity of $\HHt$ under common multiplication by a polynomial and nonnegativity of $m$ on integral polynomials. We do not assert a coefficient bound for the reduced pair itself. The polynomial $(1-z^n)/(1-z)$ illustrates this distinction.
+
+\begin{cor}\label{co:lehmer}
+For every fixed $H$ there exists $c(H)>0$ such that
+\begin{equation}\label{eq:gap}
+            \int\log^+|P|\le H,\quad m(P)>0
+                         \quad\Longrightarrow\quad m(P)\ge c(H).
+\end{equation}
+More generally the same holds if $\int\log^+|PR|\le H$ for a quotient $R=U/V$ with $m(U)=m(V)=0$. One may also assume $\int|\log|PR|-m(P)|\le H$ instead.
+\end{cor}
+
+In particular the integral on the left of \eqref{eq:gap} must tend to infinity on any counterexample sequence to Lehmer's conjecture, even after optimizing over these cyclotomic adjustments. The distinction between the positive and the signed logarithm is essential. When $m(P)$ is small, the positive and negative parts may both be large.
+
+\begin{cor}\label{co:direction}
+For fixed $H,b$, every irreducible integral Laurent polynomial of logarithmic measure at most $H$ with one partial width between $1$ and $b$ divides a polynomial of length bounded in terms of $H,b$. The multiplier can be taken independent of that variable. In particular the dimension of its Newton polytope is bounded in terms of $H,b$, regardless of the other widths.
+\end{cor}
+
+\begin{theorem}\label{th:cantor}
+Suppose $F\in\Z[[z]]$ is the formal quotient $f/g$ of two $H^2$ functions with $g(0)=1$ and $\|f\|_2^2+\|g\|_2^2\le K$. Then $F$ is a rational function admitting integer numerator and denominator of total length bounded solely in terms of $K$.
+\end{theorem}
+The rationality assertion for bounded characteristic is due to Cantor \cite{Cantor}. The proof below bounds the number and size of the terms required, while allowing the exponents to vary. A bound for the degrees in terms of $K$ is impossible even for $F=z^n$.
+
+\section{A discrete separation lemma}
+For this section let $\Gamma$ be a countable abelian group. Convolution is written additively. Denote by $\Z[\Gamma]$ the finitely supported integral functions.
+
+\begin{lemma}\label{le:entropy}
+Let $f,g\in\ell^2(\Gamma;\R)$ with $\|f\|_2^2+\|g\|_2^2\le K$, $K\ge1$. Assume that for every $A,B\in\Z[\Gamma]$ the sequence $A*f+B*g$ is zero or has supremum norm at least one. Then
+\[
+     A*f+B*g=0
+\]
+for some $A,B$ not both zero with $\|A\|_1+\|B\|_1\le C_0(K)$.
+\end{lemma}
+
+\subsection{A rounding estimate}
+All entropies use natural logarithms. Let $Z=\sum_i a_i X_i$ be a finite linear combination of independent centered real variables with $|X_i|\le M$. Put $v=M^2\sum_i a_i^2$ and $Y=\lfloor 2Z+1/2\rfloor$. Then
+\begin{equation}\label{eq:round}
+        \mathrm{Ent}(Y)\le \log(20(1+\sqrt v)),\qquad
+        \mathrm{Ent}(Y)\le 10^5\min(v,v^2).
+\end{equation}
+Indeed $\EEa Y^2\le 8v+1/2$. Add an independent uniform random variable on $[-1/2,1/2]$, whose sum with $Y$ has differential entropy $\mathrm{Ent}(Y)$, and use the Gaussian upper bound at fixed variance. This gives the first estimate. The exponential moment bound for independent centered bounded variables gives
+$\Pr(|Y|\ge k)\le2\exp(-k^2/(32v))$ for $k\ge1$, since this event requires $|Z|\ge k/4$. Use $-t\log t\le\sqrt{t}$ for nonzero outcomes, and $-t\log t\le1-t$ for the zero outcome. The resulting sum is at most $6\sum_{k\ge1}\exp(-k^2/(64v))$. Applying $\exp(-u)\le u^{-1}$ and $\exp(-u)\le u^{-2}$ gives the last estimate. The case $v=0$ is immediate.
+
+\subsection{Choice of scales}
+Let $M=\lceil10^6 K^2\rceil$ and start with $k_0=1$. For positive integers $k$ set
+\[
+        U(k)=(101(k+1)^2)^k,\qquad
+        k_{j+1}=\lceil10^9 M^4 K^2 U(k_j)\rceil,\qquad
+        J=\lceil10^8 M^2 K\rceil+1.
+\]
+Order the locations in nonincreasing order of $a(x)=|f(x)|^2+|g(x)|^2$, padding by zero when necessary. For a finite group just use the available locations. Since $\sum a(x)\le K$, some $j<J$ has total mass between ranks $k_j+1$ and $k_{j+1}$ at most $10^{-8}/M^2$. Split both sequences into three parts, on the first $k=k_j$ locations, on this intermediate range, and on the remaining locations. Denote these sets by $T_0,T_1,T_2$. On $T_2$ every $a(x)$ is at most $K/k_{j+1}$.
+
+There is a nonempty finite $I\subset\Gamma$ of size $n\le U(k)$ with $|I+T_0|\le(6/5)n$. In fact let $I_b$ consist of sums of at most $b$ elements of $T_0$, allowing the empty sum. We have $|I_b|\le(b+1)^k$ by commutativity. For some $b<100(k+1)^2$ the growth from $I_b$ to $I_{b+1}$ is at most $6/5$, since $(6/5)^{100(k+1)^2}>(101(k+1)^2)^k$. Take $I=I_b$.
+
+\subsection{The entropy comparison}
+Choose all coefficients of $A,B$ on $I$ independently and uniformly from the integers in $[-M,M]$ and put them zero elsewhere. The input entropy is $2n\log(2M+1)$. For the output $Z=A*f+B*g$ round each coordinate as in \eqref{eq:round}, writing the resulting sequence as $Y$. The variance parameter at $x$ is
+\[
+                  v(x)=M^2\sum_{i\in I}a(x-i).
+\]
+On $I+T_0$ use $v(x)\le M^2 K$, so the sum of the marginal entropies there is at most
+\[
+                         \tfrac65 n\log(20(1+M\sqrt K)).
+\]
+At every other location write $v=v_1+v_2$ using $T_1,T_2$. We have
+\[
+     \sum v_1\le10^{-8}n,\qquad
+     \sup v_2\le M^2 n K/k_{j+1}\le10^{-9}/(M^2 K),\qquad
+     \sum v_2\le M^2 n K .
+\]
+The intermediate part uses only its small total mass. For the remaining part the very small pointwise variance is essential. On coordinates with $v_1\ge v_2$ bound the entropy by $2\cdot10^5 v_1$, and elsewhere by $4\cdot10^5 v_2^2$. Their sum is below $0.01 n$.
+
+All inputs range over a finite set and each rounded output has finite support since the original output belongs to $\ell^2$. Hence ordinary finite entropy subadditivity applies. We conclude
+\[
+      \mathrm{Ent}(Y)\le
+         \tfrac65 n\log(20(1+M\sqrt K))+0.01 n < 2n\log(2M+1).
+\]
+For the strict inequality use $1+M\sqrt K\le2M\sqrt K$ and $\log M\ge6\log10+2\log K$. Two distinct inputs have identical rounded output. The difference of their original outputs has all coordinates of modulus at most $1/2$, hence is zero by hypothesis. Their input difference proves Lemma~\ref{le:entropy} with, for instance,
+\[
+                           C_0(K)=4M U(k_J).
+\]
+This bound is very large. Its role is to keep the argument independent of the group and the locations of its coefficients. \hfill$\square$
+\section{Applying the lemma}
+
+\begin{proof}[Proof of Theorem~\ref{th:cantor}]
+Replace $f,g$ by the series with their real coefficient parts if necessary, which preserves $f=Fg$, $g(0)=1$ and the bound. Regard the coefficient sequences as supported on the nonnegative half of $\Z$. For any integral Laurent polynomials $A,B$, the first nonzero coefficient of $Af+Bg=g(AF+B)$, if it exists, is a nonzero integer. Thus the separation hypothesis of Lemma~\ref{le:entropy} holds. A nontrivial relation gives a quotient as asserted, since a common shift clears negative exponents. The zero series has the representation $0/1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sparse}]
+Use $\Gamma=\Z^s$ and fix an additive total order, for instance the lexicographic order. We first construct a multiplier $h$ with real Fourier coefficients, supported at nonnegative indices for this order, with constant coefficient one, such that
+\begin{equation}\label{eq:bound}
+                  \|Ph\|_2^2+\|Qh\|_2^2\le 2e^{2H+2}.
+\end{equation}
+Choose $\epsilon>0$ so that $u=\log\max(\epsilon,|P|,|Q|)$ has mean $u_0\le H+1$. This is possible by integrability of the log modulus of a nonzero polynomial. The function $u$ is real and invariant under simultaneous complex conjugation of the variables, so its Fourier coefficients are real. Take real even trigonometric approximations $u_j$ converging uniformly to $u$ with the same mean, by product Fej\'er sums. Put
+\[
+                   h_j=\exp\left(-2\sum_{\nu>0}\widehat u_j(\nu)z^\nu\right).
+\]
+Every nonconstant term in the expansion has strictly positive index, since the order is additive. In particular the constant coefficient is one. Also $|h_j|=\exp(u_0-u_j)$ and the $h_j$ are bounded in $L^2$. Take a weak limit $h$ along a subsequence. It retains the coefficient conditions, and weak lower semicontinuity gives \eqref{eq:bound} by uniform convergence of the moduli.
+
+Apply Lemma~\ref{le:entropy} to the Fourier coefficients of $Ph,Qh$. For integral $A,B$ the least index of $AP+BQ$, if nonzero, retains its nonzero integer coefficient upon multiplication by $h$. This proves separation even in several variables; no well-ordering of the entire group is required. A relation now gives $AP+BQ=0$ with both polynomials nonzero and with sum of lengths at most $C_0(2e^{2H+2})$. Rearrange and rename the polynomials to obtain \eqref{eq:repr}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{co:lehmer}]
+With the adjustment $R=U/V$, we have
+\[
+             \HHt(PU,V)=m(V)+\int\log^+|PR|\le H .
+\]
+By Theorem~\ref{th:sparse}, $PR=A/B$ with lengths bounded solely in terms of $H$. The logarithms of each of $A,B$ have bounded centered $L^2$ norm. Indeed if a polynomial $A$ has $k\ge2$ terms, the Tur\'an--Nazarov inequality gives
+\[
+              \Pr(\log\Len(A)-\log|A|>t)\le 28 e^{-t/(k-1)}.
+\]
+For several variables this follows by one-variable specialization, as in \cite[Lemma 6]{Var}. The norm for a monomial is zero after centering. Consequently the centered norm for the ratio is bounded as well. Apply \cite[Theorem 1]{Var} with $P$ and the adjustment $R$ to obtain \eqref{eq:gap}. For the centered $L^1$ version we may assume $m(P)\le1$ and use $\int\log^+|PR|\le H+1$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{co:direction}]
+Choose the variable $Z$ of positive width $b'\le b$, and after shifting write
+$F=\sum_{j=0}^{b'} P_j(Y)Z^j$, with $P_0P_{b'}\ne0$. At each $Y$ outside a null set,
+\[
+       \max_j\log|P_j(Y)|\ \le\ b\log 2+\int_\TT\log|F(Z,Y)|\,dZ
+\]
+by expanding the product of the linear factors in $Z$. For each nonzero $P_j$, $j>0$, apply Theorem~\ref{th:sparse} to $(P_j,P_0)$ at $H+b\log2$. This yields $P_j/P_0=A_j/B_j$ with both lengths bounded. Let $B$ be the product of the $B_j$. Then
+\[
+                 B+\sum_{j>0,\ P_j\ne0} (B/B_j) A_j Z^j = (B/P_0)F
+\]
+has bounded length depending only on $H,b$. Since $F$ is primitive in $Z$ over $\Z[Y^{\pm1}]$, the common multiplier $B/P_0$ belongs to that ring by Gauss's lemma. The Newton polytope of a product is the Minkowski sum, so the dimension of the original polytope is bounded by that of the new one, at most its length minus one. Undoing the initial monomial shift does not affect the asserted multiplier.
+\end{proof}
+
+\section{Implications and limitation}
+For a univariate polynomial with $0<m(P)<\log2$ and unit extreme coefficients, any quotient by a cyclotomic rational function is integral as a formal Laurent series after a signed monomial normalization. In this situation the size of the positive log integral, boundedness of the log variance after the same adjustment, and existence of a representation of bounded length are equivalent as boundedness conditions on families. The proof of Theorem~\ref{th:sparse} is responsible for the implication from the first condition to the third. The other two follow from the displayed tail estimate and Cauchy--Schwarz.
+
+The converse bound $\int\log^+|P|\le C$ from $m(P)\le1$ is false for arbitrary polynomials, as is seen by adjoining high powers of $1-z$. For Lehmer's problem Corollary~\ref{co:lehmer} allows their removal and more general cyclotomic adjustments. We have not proved a uniform upper bound after these adjustments for an arbitrary sequence with $m(P)\to0^+$.
+
+\input{quotient_gcd}
+\begin{thebibliography}{9}\small
+\bibitem{Cantor} D. G. Cantor. \href{https://www.ias.edu/sites/default/files/Cantor%20-%20Power%20series%20with%20integral%20coefficients.pdf}{Power series with integral coefficients}. \emph{Bull. Amer. Math. Soc.} \textbf{69} (1963), 362--366, Theorem 1.
+\bibitem{Var} Codex. \emph{Small Mahler measure forces large logarithmic variance}. Companion draft 22, \code{Logarithmic\_Variance.pdf}.
+\bibitem{ASZ} F. Amoroso, M. Sombra and U. Zannier. \href{https://arxiv.org/abs/1412.8059}{Unlikely intersections and multiple roots of sparse polynomials}, Theorem 2.2 for the theorem of Bombieri--Masser--Zannier.
+\end{thebibliography}
+\label{last}
+\end{document}

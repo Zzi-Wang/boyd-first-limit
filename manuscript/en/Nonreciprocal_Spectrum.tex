@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage{research}
+\newcommand{\shortname}{THE NONRECIPROCAL SPECTRUM}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Len}{\operatorname{len}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\nrank}{\operatorname{dim}}
+\newcommand{\nr}{\mathcal N}
+\newcommand{\spc}{\mathcal S}
+\newcommand{\mpr}{\mathcal M}
+\hypersetup{pdftitle={Structure, dimension and counting for the nonreciprocal Mahler spectrum}}
+\begin{document}
+\heading{26}{Structure, dimension and counting for\\ the nonreciprocal Mahler spectrum}
+{Let $P$ be an integer Laurent polynomial in any number of variables, coprime to its reciprocal. We obtain $M(P)^4\ge1+\dim(P)/2$, where the dimension is that of its Newton polytope. A separate entropy argument and a theorem on unlikely intersections give a cyclotomic multiple of length bounded solely in terms of $M(P)$. It follows that the spectrum in this class is closed, that derived sets require increasing dimension, and that only polynomially many such one-variable polynomials of bounded measure occur up to degree $d$. This gives restricted forms of questions of Boyd and Smyth. An arbitrary reciprocal factor would invalidate the argument.}
+
+\section{Precisely which polynomials are covered?}
+Write $P^*(z)=P(z^{-1})$ for simultaneous inversion of all the variables. Work in the Laurent ring over $\Z$, up to its units $\pm z^v$. Write
+\[
+     m(P)=\log M(P)=\int_{\TT^s}\log|P|,\quad
+     \Len(P)=\sum_v|P_v|,\quad
+     \nrank P=\dim_{\Q}\langle\supp P-\supp P\rangle_{\Q}.
+\]
+Integration uses probability Haar measure. Let $\nr$ consist of all nonzero $P$ with
+\[
+                          \gcd(P,P^*)=1.
+\]
+This includes every nonreciprocal irreducible of positive dimension. A product belongs to $\nr$ exactly when it is primitive, contains no self-reciprocal irreducible factor and contains no pair of mutually reciprocal factors. It may contain repeated factors. In particular a general polynomial which merely differs from its reciprocal up to units need not belong to $\nr$. We include the unit for convenience.
+
+\begin{theorem}\label{th:rank}
+For two nonzero integral Laurent polynomials $A,B$, first remove their common factors. Let $r$ be the dimension of the sum of the direction spaces of the two resulting Newton polytopes. Then
+\[
+       r\le 2\big(\exp(4\HH(A,B))-1\big),\qquad
+       \HH(A,B)=\int_{\TT^s}\log\max(|A|,|B|).
+\]
+In particular
+\begin{equation}\label{eq:boyd}
+               M(P)\ge(1+\tfrac12\nrank P)^{1/4}\qquad(P\in\nr).
+\end{equation}
+\end{theorem}
+The proof uses successive first coefficients of a quotient outside increasing rational subspaces. It does not use the sparse quotient theorem. Next, an extended cyclotomic polynomial means a product of signed monomials and cyclotomic polynomials in nonconstant monomials. Equivalently it is an integral Laurent polynomial of logarithmic measure zero.
+
+\begin{theorem}\label{th:main}
+For any fixed $T\ge1$, all $P\in\nr$ with $M(P)\le T$ have an extended cyclotomic multiple $C P$ with $\Len(CP)\ll_T 1$. In one variable the multiple can additionally be taken of width $O_T(\deg P)$ after the usual normalization $\min\supp P=0$.
+\end{theorem}
+
+For $r\ge0$ let $\spc_r$ be the set of $M(P)$ with $P\in\nr$ and $\nrank P\ge r$, in any number of variables. Write $\spc_r^{\rm irr}$ for the subset obtained from irreducibles of positive dimension. A prime on a set of real numbers denotes the set of its accumulation points.
+\begin{theorem}\label{th:top}
+Both spectra are closed. More precisely,
+\[
+                  \spc_r'\subseteq\spc_{r+1},\qquad
+                  (\spc_r^{\rm irr})'\subseteq\spc_{r+1}^{\rm irr}.
+\]
+The set $\spc_0$ is the closure of the one-variable spectrum for $\nr$. Its intersection with $[1,T]$ has empty $j$-th derived set as soon as $j>2(T^4-1)$.
+\end{theorem}
+The statement about the closure of the univariate spectrum here concerns products in $\nr$. We do not require irreducibility after specializing a multivariate polynomial.
+
+\begin{theorem}\label{th:count}
+For $T>1$ write
+\[
+   r_{\le}(T)=\max_{P\in\nr,\ M(P)\le T}\nrank P,\qquad
+   r_{<}(T)=\max_{P\in\nr,\ M(P)<T}\nrank P.
+\]
+Count univariate $P\in\nr$ of degree at most $d$ with $P(0)\ne0$, positive leading coefficient and $M(P)\le T$. Their number $N(d,T)$ satisfies
+\[
+            d^{r_{<}(T)}\ll_T N(d,T)\ll_T d^{r_{\le}(T)}\qquad(d\ge1).
+\]
+For each $T\ge1$ the upper bound is in particular $O_T(d^{\lfloor 2(T^4-1)\rfloor})$. The two dimensions in the bounds coincide except possibly at the smallest measures in $\spc_r$, $r\ge1$.
+\end{theorem}
+
+\lead{Relation to earlier questions}
+Boyd asked about growth in dimension and closedness of the full set of measures \cite{Boyd}. Smyth \cite[Section 9]{Smyth} proposed two conjectures. Theorem~\ref{th:main} gives his Conjecture 19 restricted to $\nr$: in a bounded interval the logarithmic measures lie in a finite union of sets $\mpr(F)$ of measures of monomial substitutions into fixed integer Laurent polynomials. Indeed a bounded-length polynomial comes from one of finitely many linear forms by monomial substitution. Theorem~\ref{th:rank} gives the growth asked for by Boyd for the nonreciprocal irreducibles, and hence Conjecture 20 in this case since each $\mpr(F)$ is bounded. The substantive restriction is the gcd condition. In particular, the counting result here does not apply to the full counting problem of \cite{DK}.
+
+\section{Growth in dimension}
+We prove Theorem~\ref{th:rank}. Removing common factors can only decrease $\HH$, by nonnegativity of the logarithmic measure of an integral polynomial. Fix a real linear functional $\lambda$ injective on $\Z^s$ and order the lattice by its value. Translate the supports of the two reduced polynomials separately so the least term of each occurs at zero. These translations do not change the height or dimension. Use $A,B$ for the resulting polynomials and write $b=B_0\ne0$.
+
+The formal expansion $R=A/B$ at zero has nonnegative support in this order and is locally finite below any fixed $\lambda$-value. Indeed all exponents are sums of a fixed finite set of strictly positive generators and the zero vector. We use this same expansion convention below. For a rational vector subspace $V$ write $u_V$ for the terms of $u$ indexed by $V\cap\Z^s$.
+
+\begin{lemma}\label{le:leading}
+Let $n$ be the least exponent of $R$ outside $V$, assuming there is one. For any real Laurent polynomial $h$ supported on nonnegative indices with $h_0=1$, put $f=hA,\ g=hB$. Then
+\[
+                       [z^n](f g_V-g f_V)=b^2 R_n\in\Z\setminus\{0\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $R=R_V+E$. Since $f=Rg$, projection gives $f_V=R_V g_V+(Eg)_V$. Therefore
+\[
+                       f g_V-g f_V=g\{E g_V-(E g)_V\}.
+\]
+The first term of $E$ is at $n\notin V$, so $(Eg)_V$ starts strictly later or vanishes. This proves the coefficient identity. Taking $h=1$ proves integrality even when $b$ is not a unit.
+\end{proof}
+
+Start with $V_0=0$ and append each successive $n$ from Lemma~\ref{le:leading} to the preceding subspace, taking its rational span. The number of steps equals $r$. In fact the expansion stays in the joint span of the two supports. Conversely, if the expansion is supported in $V$, then $A_V=R B_V$ and $B_V\ne0$. Coprimality in the Laurent ring over $\Q$ gives $A\mid A_V$ and $B\mid B_V$. Every factor of a polynomial supported on $V$ has all its support differences in $V$, by additivity of widths under multiplication. As both $A,B$ contain the origin, their supports are in $V$.
+
+For any $h$ as in the lemma put
+\[
+                S_j=\sum_{v\in V_j\cap\Z^s} (|f_v|^2+|g_v|^2).
+\]
+If $n$ gives the next step, Cauchy--Schwarz applied to the coefficient identity gives
+\[
+       1\le \Big|\sum_{v\in V_j\cap\Z^s}(f_{n-v}g_v-g_{n-v}f_v)\Big|
+           \le \sqrt{S_j(S_{j+1}-S_j)}.
+\]
+Indeed $n-v$ lies in $V_{j+1}\setminus V_j$. Consequently
+\[
+      S_0\ge2,\qquad S_{j+1}\ge S_j+1/S_j,\qquad S_r^2\ge4+2r .
+\]
+It remains to optimize $h$. Given $\epsilon>0$ choose a real even trigonometric polynomial $u$ majorizing $\log\max(|A|,|B|)$ with mean at most $\HH(A,B)+\epsilon$. First truncate from below and then approximate uniformly. Set
+\[
+                   h_\infty=\exp\Big(-2\sum_{v>0}\widehat u(v)z^v\Big).
+\]
+Its exponential partial sums have constant term one and all other terms strictly positive in the chosen order. On the torus $|h_\infty|=\exp(\widehat u(0)-u)$. Apply the preceding inequality to the partial sums and pass to the uniform limit. Parseval gives
+\[
+          \sqrt{4+2r}\le \|h_\infty A\|_2^2+\|h_\infty B\|_2^2
+                  \le 2\exp(2\HH(A,B)+2\epsilon).
+\]
+Letting $\epsilon\downarrow0$ proves the assertion. Take $A=P,B=P^*$ for \eqref{eq:boyd}, since the two absolute values agree on the torus. \hfill$\square$
+
+\lead{A concrete application}
+Cornelissen, Hokken and Ringeling \cite[Definition A]{CHR} consider $P_k=x_0+\sum_{a\in A_k}x^a$, where $A_k$ consists of the lattice vectors of all $k$-th roots of unity in the power basis of $\Z[\zeta_k]$. For $k>1$ their mean vector is zero and they span a space of dimension $\varphi(k)$. The polynomial is irreducible by linearity and is nonreciprocal because the two layers have different numbers of terms. Hence
+\[
+   \tfrac14\log(1+(\varphi(k)+1)/2)
+        \le m(P_k)\le \tfrac12\log(k+1).
+\]
+The upper estimate follows from Parseval and Jensen. This gives the order $\log k$ for all $k\ge2$ (already $\varphi(k)\ge\sqrt{k/2}$ suffices), as asked on a subsequence in \cite[Conjecture 9.2.1]{CHR}. It is a statement about the torus integral, not the comparison with finite Gaussian periods in their Conjecture 9.2.2.
+
+\input{nonreciprocal_templates}
+\input{nonreciprocal_bib}
+\label{last}
+\end{document}

@@ -1,0 +1,29 @@
+\section{Sharp comparison with a trinomial}\label{sec:sharp}
+\begin{proof}[Conclusion of the proof of Proposition~\ref{th:min}]
+Choose signed monomials $\alpha,\gamma$ in $Y$ so that
+\[
+          d=\alpha-\gamma,\qquad B=(\gamma^2-\alpha^2)/2.
+\]
+The two choices $(\alpha,\gamma)=(b_1,-b_2),(b_2,-b_1)$ give the required opposite signs. Compare with
+\[
+            W_1(z)=1+\alpha z+\alpha\gamma z^2,\qquad
+            W_2(z)=1+\gamma z+\alpha\gamma z^2 .
+\]
+Their boundary moduli agree for fixed $Y$ on the torus. Their quotient has the same first two logarithmic coefficients $d,B$. Let $m_0=\int_{\TT}\log|W_1(z)|\dx(z)$, a function of $Y$.
+
+For $d\ne0$ the polynomial $W_1$ has one root in the open disk and one outside the closed disk. Indeed the product has modulus one and a unit-circle root would be shared by $W_2$, contradicting $W_1-W_2=d z$. Thus the normalized bounded functions obtained from $W_1,W_2$ by the common multiplier of Section~\ref{sec:direction} are each a disk automorphism times $e^{m_0}$, by their single interior zero and constant boundary modulus. In the calculation of Lemma~\ref{le:sharp} the two disk maps are rotations times $z$. It follows that $|v+w|=|v-w|=1$, and the two second coefficients of the disk maps vanish. Consequently
+\[
+ \begin{aligned}
+           |B|&=8p\cosh(m_0)\sqrt{1-p^2/\sinh^2(m_0)},\\
+           \sqrt{1-p^2/\sinh^2(m_0)}&=\frac{|\alpha+\gamma|}{4\cosh(m_0)}
+           \le\tfrac12 .
+ \end{aligned}
+\]
+In particular we are in the first branch of \eqref{eq:sharp} for all $x\le m\le m_0$ with $m>0$, since $a\ge\sqrt3/2$ there. Its right side is strictly increasing in $m$ for $p>0$. Therefore \eqref{eq:sharp} forces $m\ge m_0$ pointwise almost everywhere.
+
+The two nonconstant monomials of $W_1(t^j)$ have independent exponents since $\alpha/\gamma$ is nonconstant. The pushforward of Haar measure under these two monomials is Haar measure on the two-dimensional torus. Hence
+\[
+                     m(P)=m(A)+\int m\ \ge\ \int m_0=\cm .
+\]
+This proves the inequality.
+\end{proof}

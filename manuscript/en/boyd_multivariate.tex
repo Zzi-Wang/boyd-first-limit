@@ -1,0 +1,71 @@
+\section{A direction for the multivariate bound}\label{sec:direction}
+We may assume $m(P)\le\cm$. Every vertex coefficient of $P$ is $\pm1$: iterated Jensen, or Jensen in a monomial coordinate exposing that vertex, bounds its log modulus by $m(P)<\log2$. Work in the lattice spanned rationally by the support differences, taking its saturation and translating the support into it. This is a direct summand, so both coprimality and measure are preserved. Denote its rank by $r=\nrank P\ge2$.
+
+For a nonzero real weight $w$ let $P_w$ be the polynomial on the face minimizing $w$ and $h_w(P)$ its minimum weight. Call the weight matched when
+\begin{equation}\label{eq:match}
+                 P_w=(L P^*)_w
+\end{equation}
+for a signed monomial $L$. The monomial is unique since the sets are finite and nonempty. At such a weight set
+\[
+   J(w)=h_w(P-LP^*)-h_w(P)>0,\qquad
+   D_w=(P-LP^*)_w/P_w ,
+\]
+where the numerator is taken on the first surviving face of the difference. The difference never vanishes identically by coprimality. At all other weights set $J(w)=0$.
+
+\begin{lemma}\label{le:geo}
+At least one of the following occurs.
+\begin{enumerate}
+\item A matched primitive integral weight has $D_w$ not a scalar multiple of a monomial.
+\item There exist a primitive integral weight $w$ and a signed monomial $L$ such that $A=P_w$ and $B=(LP^*)_w$ have the same minimum weight, the same Newton polytope and identical coefficients at all its vertices, but $A\ne B$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Generic weights are matched since their two faces are single vertices. The matched set is open. Near a matched weight the two exposed faces refine the original ones, so the same $L$ works. The function $J$ is continuous there, being a difference of two minima. It is also continuous at unmatched weights: along any approaching sequence of matched weights, pass to a subsequence with fixed $L$, possible since the shifts are differences of support exponents. At the limit the two initial weights agree. If the difference still started strictly later then the weight would be matched.
+
+Suppose the first alternative fails. The subdivisions specifying the finite face data are rational polyhedral cones, so at every matched real weight $D_w$ is a scalar times a monomial. Consequently $J$ is locally linear at every such weight. Indeed the two faces of $P-LP^*$ and $P$ differ by a translation there, and the nearby minima occur within these same two faces. On a connected component of the matched set we thus have $J(w)=w\cdot n$ for a fixed nonzero integral vector $n$. The component is the entire open half-space $w\cdot n>0$, since it is open and relatively closed there by continuity and local connectedness of the matched set. Opposite weights have the same $L$ by inversion in \eqref{eq:match}. Thus the other open half-space is also a component with the same $L$. No nonzero weight on their separating hyperplane can be matched by continuity.
+
+Choose any primitive integral $w$ on that hyperplane, possible since $r\ge2$. Perturbing $w$ to nearby generic weights in the two half-spaces shows that the faces $P_w$ and $(LP^*)_w$ have the same minimum weight and the same vertices with identical coefficients. In detail, each vertex can be exposed by an arbitrarily small generic perturbation, and the two resulting singleton faces coincide. The two original faces differ as $w$ was unmatched. This is the second alternative.
+\end{proof}
+
+In either alternative choose monomial coordinates $t,Y$ so that the $t$ exponent is the weight. Apply a common shift to get polynomials in $t$,
+\begin{equation}\label{eq:polys}
+      F(t,Y)=\sum_{i\ge0}F_i(Y)t^i,\qquad
+      G(t,Y)=\sum_{i\ge0}G_i(Y)t^i ,
+\end{equation}
+from $P$ and $LP^*$ respectively. Their constant coefficients are nonzero, and $|F|=|G|$ on the torus. Put $\ell(Y)=\int_{\TT}\log|F(t,Y)|\dx(t)$, so $\int\ell=m(P)$.
+
+\subsection{The common analytic multiplier on each fiber}
+For almost every $Y$, there is an analytic function $h$ on the open unit disk, with $h(0)=1$, such that
+\[
+                         \|hF\|_\infty,\ \|hG\|_\infty\le e^\ell .
+\]
+To see this, replace the factors of $F$ having roots in the open disk by their reflected factors of identical boundary modulus. The resulting polynomial $W$ has no zeros inside and $|W(0)|=e^\ell$. Take $h=W(0)/W$. Any boundary zeros are shared with the same multiplicities by equality of the moduli. This also proves the bound for $hG$. We use the following coefficient form of Schwarz--Pick: if $\|f\|_\infty\le H$ and $k\ge1$, then
+\begin{equation}\label{eq:Wiener}
+                |f_k|\le H-|f_0|^2/H.
+\end{equation}
+Indeed take the average over rotations by the $k$-th roots of unity and apply Schwarz--Pick in the variable $t^k$.
+
+\subsection{Excluding the second alternative}
+Write $A=F_0,B=G_0$ in this case. If $|A|\not\equiv|B|$, set $H=\int\log\max(|A|,|B|)\le m(P)$ by the two Jensen inequalities. For the nonzero integral polynomial $AA^*-BB^*$, Jensen applied to $\log(1-e^{-2x})$ yields
+\[
+   0\le m(AA^*-BB^*)\le
+        2H+\log\big(1-e^{-4H+2m(A)+2m(B)}\big).
+\]
+Thus $e^{2(m(A)+m(B))}\le e^{4H}-e^{2H}$, so $m(A)+m(B)<0.28$ by $\cm<0.323067$ and the estimates in Appendix~\ref{se:bounds}. Smyth's bound \cite{Smyth} implies that both are reciprocal up to units. Its multivariate form follows by a generic univariate substitution and Boyd--Lawton: the unequal supports or coefficients witnessing nonreciprocity persist when the finite set of pair sums is separated. The multiplicative bound applies after factoring out any reciprocal factors. The logarithmic bound is at least $\log(1.3247)>0.28$.
+
+The centers of reflection for $A,B$ agree by equality of the polytopes. The signs also agree by equality of the vertex coefficients. Thus the two complex values lie on a common real line through zero at every torus point. It follows that
+\[
+        \max(|A|,|B|)=\tfrac12(|A+B|+|A-B|).
+\]
+A vertex coefficient of $A+B$ has modulus two and $A-B$ is nonzero. Convexity of the logarithm of a sum of exponentials gives $H\ge \log((2+1)/2)>\cm$, a contradiction.
+
+If $|A|\equiv|B|$, at least one of $A,B$ is nonreciprocal. Otherwise their identical reflection units and $AA^*=BB^*$ would imply $A=\pm B$, which is excluded. Hence $H=m(A)=m(B)>0.28$. There is a first $j\ge1$ with $T=B F_j-A G_j\ne0$, since otherwise $F/G$ depends only on $Y$. This is impossible for coprime $F,G$ of positive $t$ width. The first coefficient at $j$ is preserved upon multiplication of $BF-AG$ by $h$. By \eqref{eq:Wiener},
+\[
+                  |T|\le 2e^\ell|A|\big(1-e^{-2(\ell-\log|A|)}\big).
+\]
+Integrate the logarithm, using $m(T)\ge0$ and concavity as above. This gives
+\[
+     1\le 2e^{m(P)+H}\big(1-e^{-2(m(P)-H)}\big)
+             \le 4 e^{2\cm}(\cm-0.28)<1 .
+\]
+This excludes the second alternative.

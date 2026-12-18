@@ -1,0 +1,25 @@
+\section{Numerical inequalities}\label{se:bounds}
+The finite inequalities below can be reproduced with
+\nolinkurl{scripts/verify_first_limit.py} using rational arithmetic.
+The checks use alternating series and rational interval bounds.
+
+\begin{enumerate}
+\item Integrating the Fourier series of $\log(2\cos(t/2))$ on $0\le t\le2\pi/3$ gives
+\[
+              \cm=\frac{\sqrt3}{2\pi}\sum_{k\ge1}\frac{a_k}{k^2},
+ \qquad (a_1,\ldots,a_6)=(1,1,0,-1,-1,0)
+\]
+with period six. After $6000$ terms the error in the sum is at most $2/6001^2$ by partial summation. This gives $0.323065<\cm<0.323067$. Also the series of $\ars$ and the integrals of odd powers of the sine yield
+\[
+          \int x=\frac2\pi\sum_{n\ge0}
+                   \frac{(-1)^n 2^{-2n-1}}{(2n+1)^2}>0.31017
+\]
+by ten terms. The script uses Machin's identity for $\pi$.
+\item For \eqref{eq:threebd} the averaged lower bound is
+\[
+         \sum_{\lambda_i}\ars(\sqrt{\lambda_i}/4)-
+           \sum_{\nu_i}\ars(\sqrt{\nu_i}/4),
+\]
+where $\lambda_i$ are the roots of $y^3-6y^2+5y-1$, and $\nu_i$ those of $y^2-3y+1$. By sign changes the former lie just above $0.30797,0.64310,5.04891$, the latter just below $0.38197,2.61804$, in intervals of width $10^{-5}$. Eight terms of the alternating series for $\ars$ in the first sum and seven in the second give a lower bound $>0.32508$.
+\item For \eqref{eq:weight} use $(1+p^2)^{3/2}\le1+8p^2/5$, by convexity in $p^2$ and the endpoint values. On $i/2000\le p\le(i+1)/2000$ for $0\le i<1000$ evaluate the increasing factor at the right endpoint and the decreasing one at the left endpoint. The maximum of the rational bounds is below $0.48922$. The same certificate checks the inequalities $\exp(4h)-\exp(2h)<\exp(0.56)$ and $4\exp(2h)(h-0.28)<1$ at $h=0.323067$. It also checks the geometric-mean bound in Lemma~\ref{le:inter} and the lower sum used to distinguish the signs in \eqref{eq:Bposs}.
+\end{enumerate}

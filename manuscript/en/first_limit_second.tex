@@ -1,0 +1,103 @@
+\section{The second logarithmic coefficient}
+Define $B=[t^{2j}]\log(F/G)$, using the formal logarithm at constant term one. Lemma~\ref{le:inter} gives
+\begin{equation}\label{eq:integralB}
+      A(B+d^2/2)=F_{2j}-G_{2j}-d G_j\in\Z[Y^{\pm1}].
+\end{equation}
+The following sharp bound will be used once to identify $B$ and again to get the exact measure.
+
+\begin{lemma}\label{le:sharp}
+At almost every $Y$ we have
+\begin{equation}\label{eq:sharp}
+        |B|\le
+        \begin{cases}
+            8 c p\delta,&ca\ge\delta,\\
+            4s(1+p^2),&ca<\delta .
+        \end{cases}
+\end{equation}
+Moreover
+\begin{equation}\label{eq:soft}
+        |B|^2e^{-3u}\le 128u\big(p c_x^3+1/54\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Keep only the coefficients of $f,g$ at multiples of $j$, using $z=t^j$ as variable, and call the two resulting functions $f^\circ,g^\circ$. They are averages of rotations, so their sup norms remain at most $M$. The quotient $f^\circ/g^\circ$ has first two logarithmic coefficients $d,B$ because of Lemma~\ref{le:inter}. This step is why the intermediate coefficients were removed.
+
+Form the two disk maps $\phi^\circ,\psi^\circ$ from $f^\circ,g^\circ$ by the same fractional linear formula as before. Write their first coefficients as $v+w,v-w$ respectively. Expanding
+\[
+           \log f^\circ=\log(1+M\phi^\circ)-\log(1+\phi^\circ/M)
+\]
+and the analogous expression for $g^\circ$, we find
+\[
+                   d=4s w,\qquad
+                   B=2s\big(\phi^\circ_2-\psi^\circ_2-4c v w\big).
+\]
+In particular $|w|=a$, $|v|\le\delta$. Schwarz--Pick applied after division by $z$ bounds the sum of the two second coefficient moduli by $2(1-|v|^2-a^2)$. Thus
+\[
+                   |B|\le4s(\delta^2-|v|^2+2ca|v|).
+\]
+The maximum on $0\le |v|\le\delta$ gives \eqref{eq:sharp}.
+
+In the first case $p^2\delta^2\le2p u c$ and $c\le e^u c_x$ imply \eqref{eq:soft}. In the second case $s\ge\sqrt2\,p$, so $(\sqrt2-1)p\le u c_x e^u$. Use $s\le p e^u+c_x\sinh u$ and $\sinh u\le e^u u/(1+u)$, the latter from $\tanh u\le u$. This gives
+\[
+ \frac{|B|^2 e^{-3u}}{128u}
+     \le \frac{3+\sqrt2}{8}\,p c_x^5
+             +\frac{c_x^6}{8}\frac{u e^{-u}}{(1+u)^2}
+     \le 0.7\,p c_x^3+\frac{c_x^6}{54}
+     \le p c_x^3+\frac1{54}.
+\]
+We used $u/(1+u)^3\le4/27$, $c_x^2\le5/4$ and $(1+p^2)^3-1\le2p$ on $[0,1/2]$. The bound for $u=0$ follows directly from the first case.
+\end{proof}
+
+\subsection{A discrete coefficient test}
+We now show that
+\begin{equation}\label{eq:Bposs}
+            B=\tfrac12(\epsilon b_1^2+\eta b_2^2),\qquad
+                      \epsilon,\eta\in\{1,-1\}.
+\end{equation}
+The key is to apply \eqref{eq:soft} to a rational function whose constant coefficient is constrained, even though $A$ could have zeros in the disk.
+
+Start with the case of one $Y$ variable, denoted $z$. Order the two monomials so $X=\pm z^k$ with $k>0$. Normalize $A$ by a signed monomial to have constant coefficient one and no negative powers. This does not change \eqref{eq:integralB} or any modulus in the proof. Set
+\[
+                Q=B/b_1^2,\qquad W=1-X/5 .
+\]
+In the Laurent expansion at zero, $Q$ has coefficients in $\Z$ except at indices $0$ and $2k$, where they lie in $\Z+\tfrac12$. This follows from \eqref{eq:integralB} since $(1+X)^2/2$ has just these two half-integral coefficients and $1/A$ has integral Taylor coefficients.
+
+Take $v_N=\max\{-N,\log|A|+3u/2\}$. By \eqref{eq:slack} we can choose finite $N$ with $\int v_N<0.0195$. A bounded analytic function $h$ with $h_0=1$ and boundary modulus $\exp(\int v_N-v_N)$ is obtained by exponentiating the analytic function with real part the Poisson extension of $\int v_N-v_N$ and imaginary part zero at the origin. This real part is bounded above since $v_N\ge-N$. With $\beta=hA$ we have
+\[
+         \beta_0=1,\qquad
+         |\beta|^2\le e^{0.039-3u},\qquad
+         \|\beta-1\|_2^2<0.04 .
+\]
+Since $AQ$ is a Laurent polynomial with half-integral coefficients, the boundary function $\beta W Q$ has precisely the Laurent coefficients obtained by formal multiplication. No expansion of $1/A$ on the boundary is required.
+
+From $|1+X|=4p$ we have $|W|^2=36/25-(16/5)p^2$. The elementary bound
+\begin{equation}\label{eq:weight}
+ \max_{0\le p\le1/2}(p c_x^3+1/54)(36/25-(16/5)p^2)<0.49
+\end{equation}
+is verified in Section~\ref{se:bounds}. Equations \eqref{eq:soft} and \eqref{eq:slack} therefore give
+\begin{equation}\label{eq:energy}
+               \|\beta W Q\|_2^2\le e^{0.039}\,128\Delta\cdot0.49<0.85 .
+\end{equation}
+
+We check the consequences in the order of the Laurent coefficients.
+\begin{enumerate}
+\item A nonzero coefficient of negative index is impossible: the first would be an integer of modulus at least one retained by $\beta W$. Thus $Q_0=\pm1/2$, since its modulus is less than one.
+\item If the next nonzero coefficient occurs before $2k$, it has modulus at least one. The corresponding coefficient of $\beta W Q$ has modulus at least $1-\frac12(0.2+0.2)=0.8$, using $\|\beta-1\|_2<0.2$ and $W=1-X/5$. Together with the constant term this contributes at least $0.25+0.8^2>0.85$. Thus the next nonzero coefficient is at $2k$ and must be $\pm1/2$ by the same estimate.
+\item If a later coefficient occurs, take the first at $l>2k$, and write $Q^{(0)}=Q_0+Q_{2k}z^{2k}$. From indices $1$ through $l$, the coefficients of $W Q$ have Euclidean norm at least $\sqrt{1.06}$. Indeed at $k,2k,l$ their moduli are at least $0.1,0.5,0.9$, respectively. On those indices the difference between $\beta W Q$ and $W Q$ comes entirely from $(\beta-1)W Q^{(0)}$, of norm at most $0.2\cdot 1.2=0.24$ by the coefficient length of $W Q^{(0)}$. Hence the squared norm including the constant term is at least $0.25+(\sqrt{1.06}-0.24)^2>0.87$, again impossible.
+\end{enumerate}
+In the second step, at an index greater than $k$ the coefficient of $\beta W$ has modulus at most $0.2(1+1/5)$, which is also below $0.4$. This proves \eqref{eq:Bposs} in one variable.
+
+For several $Y$ variables apply the same substitutions as in Lemma~\ref{le:three}, keeping $t$ independent. The ratio coefficients in \eqref{eq:bin}, Lemma~\ref{le:inter} and \eqref{eq:integralB} specialize as identities. The first-layer denominator remains nonzero with unit extreme coefficients and $X$ remains nonconstant for large indices. The full measure $m(F)$ under these substitutions converges to the original value by Boyd--Lawton for monomial substitutions \cite{BGMP}; the maps on exponent lattices have no bounded relations. Thus the strict bound $m(A)+\Delta<0.013$ still holds for every sufficiently late substitution by \eqref{eq:cost}, regardless of the direction of convergence of $m(F)$. The preceding one-variable proof applies. After choosing a subsequence with fixed signs, clear $A$ and use separation of the finite supports to lift \eqref{eq:Bposs}.
+
+\subsection{The signs are opposite}
+If the signs in \eqref{eq:Bposs} agree, write $X=e^{2i\theta}$. The pair $(p,|B|)$ has the distribution of $(\tfrac12\sin t,|\cos(2t)|)$ with $t$ uniform on $[0,\pi/2]$. By \eqref{eq:soft} and $e^{3u}\le1/(1-3u)$ for $3u<1$, we get for all $u\ge0$
+\[
+                    u\ge\frac{|B|^2}{128(p c_x^3+1/54)+3|B|^2}.
+\]
+This bound depends only on $X$ and is automatically true for $3u\ge1$. On $0\le t\le1/2$ use $p\le t/2$, $c_x^3\le1+8p^2/5$ and $|\cos(2t)|\ge1-2t^2$. With $t_i=i/24$, $v_i=t_i/2$ and $q_i=(1-2t_i^2)^2$ a lower sum gives
+\[
+     \Delta\ge \frac{7}{11\cdot24}\sum_{i=1}^{12}
+     \frac{q_i}{128(v_i(1+8v_i^2/5)+1/54)+3q_i}>0.0138 .
+\]
+This contradicts \eqref{eq:slack}. Thus $B=\pm(b_1^2-b_2^2)/2$.

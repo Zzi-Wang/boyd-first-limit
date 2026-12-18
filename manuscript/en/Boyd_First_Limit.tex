@@ -1,0 +1,156 @@
+\documentclass[printscheme]{aomart}
+\usepackage{amsmath,amssymb}
+\hypersetup{hidelinks}
+
+% The journal class supplies publication metadata in its first-page header.
+% Replace that header with the status of this manuscript.
+\fancypagestyle{firstpage}{%
+  \fancyhf{}\chead{\scriptsize Research manuscript, December 18, 2026}%
+  \cfoot{\footnotesize\thepage}}
+\setlength{\headheight}{12pt}
+\doinumber{}
+\copyrightnote{}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Len}{\operatorname{len}}
+\newcommand{\nrank}{\operatorname{dim}_{\mathrm N}}
+\newcommand{\ars}{\operatorname{arsinh}}
+\newcommand{\EEa}{\mathbb E}
+\newcommand{\HHt}{\mathcal H}
+\newcommand{\dx}{\,d\mu}
+\newcommand{\cm}{\lambda}
+\newcommand{\Rho}{\rho}
+
+\title[The first limit point of nonreciprocal Mahler measures]
+  {The first limit point of Mahler measures of nonreciprocal irreducibles}
+\date{}
+\subjclass[2020]{Primary 11C08, 11R06; Secondary 30C80}
+\keywords{Mahler measure, nonreciprocal polynomial, Boyd's conjecture}
+
+\begin{document}
+\begin{abstract}
+We give a proof of the irreducible form of Boyd's first-limit-point
+conjecture. The least accumulation point of the Mahler measures of
+nonreciprocal irreducible integer polynomials is \(M(1+x+y)\).
+A bound for the coefficient length of a sparse quotient gives a fixed
+Laurent polynomial along a convergent subsequence. The theorem of
+Bombieri, Masser and Zannier controls the common factors introduced by
+specialization. A sharp lower bound in Newton dimension at least two
+then follows from the first two nonzero layers of a quotient and a
+two-coefficient Schwarz--Pick inequality. An irreducible trinomial
+sequence attains the limit.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let \(\TT\) denote the unit circle, with probability Haar measure. For a
+nonzero integral Laurent polynomial \(P\) in \(s\) variables put
+\[
+  m(P)=\int_{\TT^s}\log|P|\dx,\qquad M(P)=\exp m(P).
+\]
+The integral is finite and \(m(P)\ge 0\) by iterated Jensen's formula.
+Set \(\cm=m(1+x+y)\) and \(\Rho=\exp\cm\).
+The measure is multiplicative in its exponential form. Units of the
+integral Laurent ring are signed monomials. We write \(P^*(z)=P(z^{-1})\)
+and use \(\nrank P\) for the affine dimension of its support.
+
+For \(P\in\Z[z]\) of degree \(d\) with \(P(0)\ne0\), write
+\(P^{\mathrm{rev}}=z^d P^*\). Let
+\[
+ \mathcal S=
+ \bigl\{M(P):P\in\Z[z]\text{ irreducible},\ P(0)\ne0,\
+                       P^{\mathrm{rev}}\ne P,\ P^{\mathrm{rev}}\ne-P\bigr\}.
+\]
+\begin{theorem}\label{th:limit}
+The derived set \(\mathcal S'\) has least element \(M(1+x+y)\).
+\end{theorem}
+
+Boyd identified \(M(1+x+y)=1.38135644\ldots\) as a candidate for the
+first accumulation point of the nonreciprocal Mahler spectrum
+\cite[Section 4]{Boyd}. Voutier treats the comparison with this
+value for nonreciprocal trinomials of height one \cite{Voutier}.
+
+The lower bound follows from a reduction to a Laurent polynomial of
+Newton dimension at least two and the following estimate.
+
+\begin{proposition}\label{th:min}
+Let \(P\) be a nonzero integral Laurent polynomial coprime to its
+reciprocal in the integral Laurent ring. If \(\nrank P\ge2\), then
+\(M(P)\ge\Rho\).
+\end{proposition}
+
+For irreducible \(P\) in the definition of \(\mathcal S\), passing to
+Laurent polynomials gives \(\gcd(P,P^*)=1\), where gcds in Laurent
+rings are taken up to units. If arbitrary reciprocal factors are
+allowed, a fixed nonreciprocal factor of measure below \(\Rho\) can
+be multiplied by reciprocal factors with measures tending to one
+whenever such factors exist.
+
+\input{boyd_sparse}
+\input{boyd_specialization}
+\input{boyd_multivariate}
+\input{boyd_first_layer}
+\input{first_limit_second}
+\input{boyd_comparison}
+
+\section{The least accumulation point}
+\begin{proof}[Proof of Theorem~\ref{th:limit}]
+Let \(L\in\mathcal S'\) and choose a sequence of distinct elements
+\(M(P_i)\in\mathcal S\) tending to \(L\). By
+Proposition~\ref{prop:reduction}, \(L=M(U)\) for an integral Laurent
+polynomial \(U\) coprime to \(U^*\) with \(\nrank U\ge2\).
+Proposition~\ref{th:min} gives \(L\ge\Rho\).
+
+For attainment take \(T_n=1+z+z^n\) with \(n=6k\), \(k\ge1\).
+A common root \(\xi\) of \(T_n\) and \(T_n^{\mathrm{rev}}\) would
+satisfy \(\xi\ne0\) and \(\xi^{n-2}=1\) by subtraction. Thus
+\(\xi^2+\xi+1=0\), which requires \(3\mid n-2\), impossible for
+this subsequence. Each nonunit factor has nonzero constant term
+and positive degree, since \(T_n\) is monic with constant term one.
+A reciprocal factor would divide both \(T_n\) and \(T_n^{\mathrm{rev}}\).
+
+Let \(\theta_0=1.324717\ldots\) be the real root of \(x^3-x-1\).
+Smyth's lower bound gives measure at least \(\theta_0\) for each
+nonreciprocal irreducible factor \cite{Smyth}. On the other hand,
+Jensen and Parseval give
+\[
+  M(T_n)^2\le\int_{\TT}|T_n(z)|^2\dx(z)=3<\theta_0^4.
+\]
+Consequently \(T_n\) is irreducible and its measure belongs to
+\(\mathcal S\). The asymptotic formula of Boyd and Duke
+\cite[Appendix 2]{Boyd}\cite[Theorem 6]{Duke} gives, on this subsequence,
+\[
+  m(T_n)=\cm+\frac{\sqrt3\,\pi}{18n^2}+O(n^{-3}).
+\]
+The measures tend to \(\Rho\) and are strictly above it for all
+sufficiently large \(k\). This proves \(\Rho\in\mathcal S'\).
+\end{proof}
+
+\appendix
+\input{boyd_bounds}
+
+\section*{Formal verification}
+The companion Lean development checks the sparse-quotient theorem, the
+multivariate lower bound, and membership of \(\Rho\) in \(\mathcal S'\).
+It also checks the specialization reduction from a finite-relation
+hypothesis. The general Bombieri--Masser--Zannier input in
+Lemma~\ref{lem:specialization} and the resulting unconditional
+least-element statement remain to be formalized.
+
+\section*{AI USE DECLARATION}
+OpenAI Codex contributed to the development and drafting of the
+sparse-quotient argument, the specialization reduction, and the
+Schwarz--Pick comparison in Sections~\ref{sec:sparse}--\ref{sec:sharp}.
+It also contributed to the Lean development and to the preparation of
+this manuscript from research drafts 23, 26 and 27.
+
+\bibliographystyle{aomplain}
+\bibliography{boyd_references}
+\end{document}

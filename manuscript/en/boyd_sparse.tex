@@ -1,0 +1,98 @@
+\section{Sparse quotients}\label{sec:sparse}
+Use probability Haar measure on $\TT^s$ and write
+\[
+    \Len(P)=\sum_\nu|P_\nu|,\quad
+    m(P)=\int\log|P|,\qquad
+    \HHt(P,Q)=\int\log\max(|P|,|Q|).
+\]
+All polynomials here are nonzero Laurent polynomials over $\Z$ unless otherwise stated. Bounds are uniform in $s$. The length counts the coefficients with their absolute values.
+
+\begin{theorem}\label{th:sparse}
+For each $H<\infty$ there is a finite $C(H)$ such that
+\begin{equation}\label{eq:repr}
+             \HHt(P,Q)\le H
+        \ \Longrightarrow\
+            P/Q=A/B,\quad \Len(A)+\Len(B)\le C(H).
+\end{equation}
+The polynomials $A,B$ are integral, with arbitrary exponents. In particular a common polynomial factor may be needed to obtain the short representation from a reduced quotient. Conversely the reduced integral representatives of a quotient of length at most $C$ have $\HHt\le\log C$.
+\end{theorem}
+
+For the converse, remove the common factor of the short representatives, using additivity of $\HHt$ under common multiplication by a polynomial and nonnegativity of $m$ on integral polynomials. We do not assert a coefficient bound for the reduced pair itself. The polynomial $(1-z^n)/(1-z)$ illustrates this distinction.
+
+\subsection{A discrete separation lemma}
+For this section let $\Gamma$ be a countable abelian group. Convolution is written additively. Denote by $\Z[\Gamma]$ the finitely supported integral functions.
+
+\begin{lemma}\label{le:entropy}
+Let $f,g\in\ell^2(\Gamma;\R)$ with $\|f\|_2^2+\|g\|_2^2\le K$, $K\ge1$. Assume that for every $A,B\in\Z[\Gamma]$ the sequence $A*f+B*g$ is zero or has supremum norm at least one. Then
+\[
+     A*f+B*g=0
+\]
+for some $A,B$ not both zero with $\|A\|_1+\|B\|_1\le C_0(K)$.
+\end{lemma}
+\begin{proof}
+We use the entropy of rounded integer convolutions.
+
+\paragraph{A rounding estimate.}
+All entropies use natural logarithms. Let $Z=\sum_i a_i X_i$ be a finite linear combination of independent centered real variables with $|X_i|\le M$. Put $v=M^2\sum_i a_i^2$ and $Y=\lfloor 2Z+1/2\rfloor$. Then
+\begin{equation}\label{eq:round}
+        \mathrm{Ent}(Y)\le \log(20(1+\sqrt v)),\qquad
+        \mathrm{Ent}(Y)\le 10^5\min(v,v^2).
+\end{equation}
+Indeed $\EEa Y^2\le 8v+1/2$. Add an independent uniform random variable on $[-1/2,1/2]$, whose sum with $Y$ has differential entropy $\mathrm{Ent}(Y)$, and use the Gaussian upper bound at fixed variance. This gives the first estimate. The exponential moment bound for independent centered bounded variables gives
+$\Pr(|Y|\ge k)\le2\exp(-k^2/(32v))$ for $k\ge1$, since this event requires $|Z|\ge k/4$. Use $-t\log t\le\sqrt{t}$ for nonzero outcomes, and $-t\log t\le1-t$ for the zero outcome. The resulting sum is at most $6\sum_{k\ge1}\exp(-k^2/(64v))$. Applying $\exp(-u)\le u^{-1}$ and $\exp(-u)\le u^{-2}$ gives the last estimate. The case $v=0$ is immediate.
+
+\paragraph{Choice of scales.}
+Let $M=\lceil10^6 K^2\rceil$ and start with $k_0=1$. For positive integers $k$ set
+\[
+        U(k)=(101(k+1)^2)^k,\qquad
+        k_{j+1}=\lceil10^9 M^4 K^2 U(k_j)\rceil,\qquad
+        J=\lceil10^8 M^2 K\rceil+1.
+\]
+Order the locations in nonincreasing order of $a(x)=|f(x)|^2+|g(x)|^2$, padding by zero when necessary. For a finite group just use the available locations. Since $\sum a(x)\le K$, some $j<J$ has total mass between ranks $k_j+1$ and $k_{j+1}$ at most $10^{-8}/M^2$. Split both sequences into three parts, on the first $k=k_j$ locations, on this intermediate range, and on the remaining locations. Denote these sets by $T_0,T_1,T_2$. On $T_2$ every $a(x)$ is at most $K/k_{j+1}$.
+
+There is a nonempty finite $I\subset\Gamma$ of size $n\le U(k)$ with $|I+T_0|\le(6/5)n$. In fact let $I_b$ consist of sums of at most $b$ elements of $T_0$, allowing the empty sum. We have $|I_b|\le(b+1)^k$ by commutativity. For some $b<100(k+1)^2$ the growth from $I_b$ to $I_{b+1}$ is at most $6/5$, since $(6/5)^{100(k+1)^2}>(101(k+1)^2)^k$. Take $I=I_b$.
+
+\paragraph{The entropy comparison.}
+Choose all coefficients of $A,B$ on $I$ independently and uniformly from the integers in $[-M,M]$ and put them zero elsewhere. The input entropy is $2n\log(2M+1)$. For the output $Z=A*f+B*g$ round each coordinate as in \eqref{eq:round}, writing the resulting sequence as $Y$. The variance parameter at $x$ is
+\[
+                  v(x)=M^2\sum_{i\in I}a(x-i).
+\]
+On $I+T_0$ use $v(x)\le M^2 K$, so the sum of the marginal entropies there is at most
+\[
+                         \tfrac65 n\log(20(1+M\sqrt K)).
+\]
+At every other location write $v=v_1+v_2$ using $T_1,T_2$. We have
+\[
+ \begin{gathered}
+     \sum v_1\le10^{-8}n,\qquad \sum v_2\le M^2 n K,\\
+     \sup v_2\le M^2 n K/k_{j+1}\le10^{-9}/(M^2 K).
+ \end{gathered}
+\]
+The intermediate part uses only its small total mass. For the remaining part the very small pointwise variance is essential. On coordinates with $v_1\ge v_2$ bound the entropy by $2\cdot10^5 v_1$, and elsewhere by $4\cdot10^5 v_2^2$. Their sum is below $0.01 n$.
+
+All inputs range over a finite set and each rounded output has finite support since the original output belongs to $\ell^2$. Hence ordinary finite entropy subadditivity applies. We conclude
+\[
+      \mathrm{Ent}(Y)\le
+         \tfrac65 n\log(20(1+M\sqrt K))+0.01 n < 2n\log(2M+1).
+\]
+For the strict inequality use $1+M\sqrt K\le2M\sqrt K$ and $\log M\ge6\log10+2\log K$. Two distinct inputs have identical rounded output. The difference of their original outputs has all coordinates of modulus at most $1/2$, hence is zero by hypothesis. Their input difference proves Lemma~\ref{le:entropy} with, for instance,
+\[
+                           C_0(K)=4M U(k_J).
+\]
+This bound is very large. Its role is to keep the argument independent of the group and the locations of its coefficients. 
+\end{proof}
+\subsection{Proof of the sparse-quotient theorem}
+
+\begin{proof}[Proof of Theorem~\ref{th:sparse}]
+Use $\Gamma=\Z^s$ and fix an additive total order, for instance the lexicographic order. We first construct a multiplier $h$ with real Fourier coefficients, supported at nonnegative indices for this order, with constant coefficient one, such that
+\begin{equation}\label{eq:bound}
+                  \|Ph\|_2^2+\|Qh\|_2^2\le 2e^{2H+2}.
+\end{equation}
+Choose $\epsilon>0$ so that $u=\log\max(\epsilon,|P|,|Q|)$ has mean $u_0\le H+1$. This is possible by integrability of the log modulus of a nonzero polynomial. The function $u$ is real and invariant under simultaneous complex conjugation of the variables, so its Fourier coefficients are real. Take real even trigonometric approximations $u_j$ converging uniformly to $u$ with the same mean, by product Fej\'er sums. Put
+\[
+                   h_j=\exp\left(-2\sum_{\nu>0}\widehat u_j(\nu)z^\nu\right).
+\]
+Every nonconstant term in the expansion has strictly positive index, since the order is additive. In particular the constant coefficient is one. Also $|h_j|=\exp(u_0-u_j)$ and the $h_j$ are bounded in $L^2$. Take a weak limit $h$ along a subsequence. It retains the coefficient conditions, and weak lower semicontinuity gives \eqref{eq:bound} by uniform convergence of the moduli.
+
+Apply Lemma~\ref{le:entropy} to the Fourier coefficients of $Ph,Qh$. For integral $A,B$ the least index of $AP+BQ$, if nonzero, retains its nonzero integer coefficient upon multiplication by $h$. This proves separation even in several variables; no well-ordering of the entire group is required. A relation now gives $AP+BQ=0$ with both polynomials nonzero and with sum of lengths at most $C_0(2e^{2H+2})$. Rearrange and rename the polynomials to obtain \eqref{eq:repr}.
+\end{proof}

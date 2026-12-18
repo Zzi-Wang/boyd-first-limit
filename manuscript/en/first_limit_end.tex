@@ -1,0 +1,74 @@
+\section{Sharp comparison and equality}
+Choose signed monomials $\alpha,\gamma$ in $Y$ so that
+\[
+          d=\alpha-\gamma,\qquad B=(\gamma^2-\alpha^2)/2.
+\]
+The two choices $(\alpha,\gamma)=(b_1,-b_2),(b_2,-b_1)$ give the required opposite signs. Compare with
+\[
+            W_1(z)=1+\alpha z+\alpha\gamma z^2,\qquad
+            W_2(z)=1+\gamma z+\alpha\gamma z^2 .
+\]
+Their boundary moduli agree for fixed $Y$ on the torus. Their quotient has the same first two logarithmic coefficients $d,B$. Let $m_0=\int_{\TT}\log|W_1(z)|\dx(z)$, a function of $Y$.
+
+For $d\ne0$ the polynomial $W_1$ has one root in the open disk and one outside the closed disk. Indeed the product has modulus one and a unit-circle root would be shared by $W_2$, contradicting $W_1-W_2=d z$. Thus the normalized bounded functions obtained from $W_1,W_2$ by the common multiplier of Section 2 are each a disk automorphism times $e^{m_0}$, by their single interior zero and constant boundary modulus. In the calculation of Lemma~\ref{le:sharp} the two disk maps are rotations times $z$. It follows that $|v+w|=|v-w|=1$, and the two second coefficients of the disk maps vanish. Consequently
+\[
+           |B|=8p\cosh(m_0)\sqrt{1-p^2/\sinh^2(m_0)},\qquad
+           \sqrt{1-p^2/\sinh^2(m_0)}=\frac{|\alpha+\gamma|}{4\cosh(m_0)}\le\tfrac12 .
+\]
+In particular we are in the first branch of \eqref{eq:sharp} for all $x\le m\le m_0$, since $a\ge\sqrt3/2$ there. Its right side is strictly increasing in $m$ for $p>0$. Therefore \eqref{eq:sharp} forces $m\ge m_0$ pointwise almost everywhere.
+
+The two nonconstant monomials of $W_1(t^j)$ have independent exponents since $\alpha/\gamma$ is nonconstant. The pushforward of Haar measure under these two monomials is Haar measure on the two-dimensional torus. Hence
+\[
+                     m(P)=m(A)+\int m\ \ge\ \int m_0=\cm .
+\]
+This proves the inequality.
+
+If equality holds then $m=m_0$ almost everywhere. The strict inequality $ca>\delta$ on the model branch forces $|v|=\delta$ in the maximization of Lemma~\ref{le:sharp}. Thus $|v+w|=|v-w|=1$ and the disk maps are rotations times $z$. The values $w=d/(4s)$ and $v=-B/(8scw)$ are determined, so the two projected functions $f^\circ,g^\circ$ agree with the two bounded functions from the model. In particular both have constant boundary modulus $M$. Projection to the multiples of $j$ already uses the full squared norm $M^2$ allowed for $f,g$. Parseval therefore leaves no other coefficients. We conclude
+\[
+                          F/G=W_1(t^j)/W_2(t^j)
+\]
+as rational functions, by clearing denominators and using equality almost everywhere in $Y$. The pair on the right is coprime: a common factor must divide $d$ and hence be independent of $t$ up to a unit, whereas the constant coefficients are one. Coprimality of $F,G$ now gives the required trinomial. Conversely, a trinomial as in Theorem~\ref{th:min} has the stated measure by independence of the exponents. It is coprime to its reciprocal: writing it as $1+U+V$, a common factor divides $1-UV$ by subtracting $UV(1+U^{-1}+V^{-1})$. On each geometric component of $UV=1$ the monomial $U$ varies, so $1+U+U^{-1}$ is not identically zero. This completes the proof of Theorem~\ref{th:min}. \hfill$\square$
+
+\section{One-variable limits}
+\begin{proof}[Proof of Theorem~\ref{th:limit}]
+By \cite[Theorem 3]{NS} every accumulation point for the one-variable members of $\nr$ is $M(U)$ for some $U\in\nr$ of dimension at least two. Theorem~\ref{th:min} gives the lower bound. For attainment use $1+z+z^n$ with $n\to\infty$. The asymptotic formula of Boyd \cite[Appendix 2]{Boyd}, also \cite[Theorem 6]{Duke}, gives convergence to $\Rho$ with a nonzero main correction term of order $n^{-2}$. For $n>2$ all common roots with the reciprocal are torsion by subtraction. Removing the cyclotomic factors leaves a polynomial in $\nr$. For large $n$ this polynomial is irreducible by Smyth's bound, since its measure is strictly between one and $1.3247^2$.
+
+For the finite-exception assertion suppose there are infinitely many distinct exceptions up to signed monomials. The subsequence construction in \cite[Lemma 6]{NS} gives one fixed $U\in\nr$ in $q=\nrank U$ variables with $M(U)\le\Rho$, and univariate specializations with no bounded relations whose images are $C_iP_i$ for cyclotomic $C_i$. If $q=0$ there are no such nonconstant outputs. If $q=1$ the specializations are $U(z^{n_i})$, $|n_i|\to\infty$. Since $U$ has no torsion roots, they have no cyclotomic factors and the excluded power substitutions occur. Thus $q\ge2$. By Theorem~\ref{th:min} equality is necessary and $U$ is a trinomial. Its specializations eventually retain all three terms, a contradiction.
+\end{proof}
+
+\lead{A further consequence}
+The same argument shows that the one-variable members of $\nr$ of positive dimension with no such trinomial multiple, excluding power substitutions, have only finitely many representatives with $M(P)\le\Rho+\epsilon$ for some $\epsilon>0$. Otherwise one could select distinct representatives with limiting measure at most $\Rho$ and obtain the same contradiction. No effective size of the exceptional family follows from this compactness argument.
+
+\section{Numerical inequalities}\label{se:bounds}
+We detail reproducible rational margins. The file \code{scripts/verify\_first\_limit.py} checks the finite inequalities below with rational arithmetic. No classification of polynomials by degree or numerical root search is used.
+
+\begin{enumerate}
+\item Integrating the Fourier series of $\log(2\cos(t/2))$ on $0\le t\le2\pi/3$ gives
+\[
+              \cm=\frac{\sqrt3}{2\pi}\sum_{k\ge1}\frac{a_k}{k^2},
+ \qquad (a_1,\ldots,a_6)=(1,1,0,-1,-1,0)
+\]
+with period six. After $6000$ terms the error in the sum is at most $2/6001^2$ by partial summation. This gives $0.323065<\cm<0.323067$. Also the series of $\ars$ and the integrals of odd powers of the sine yield
+\[
+          \int x=\frac2\pi\sum_{n\ge0}
+                   \frac{(-1)^n 2^{-2n-1}}{(2n+1)^2}>0.31017
+\]
+by ten terms. The script uses Machin's identity for $\pi$.
+\item For \eqref{eq:threebd} the averaged lower bound is
+\[
+         \sum_{\lambda_i}\ars(\sqrt{\lambda_i}/4)-
+           \sum_{\nu_i}\ars(\sqrt{\nu_i}/4),
+\]
+where $\lambda_i$ are the roots of $y^3-6y^2+5y-1$, and $\nu_i$ those of $y^2-3y+1$. By sign changes the former lie just above $0.30797,0.64310,5.04891$, the latter just below $0.38197,2.61804$, in intervals of width $10^{-5}$. Eight terms of the alternating series for $\ars$ in the first sum and seven in the second give a lower bound $>0.32508$.
+\item For \eqref{eq:weight} use $(1+p^2)^{3/2}\le1+8p^2/5$, by convexity in $p^2$ and the endpoint values. On $i/2000\le p\le(i+1)/2000$ for $0\le i<1000$ evaluate the increasing factor at the right endpoint and the decreasing one at the left endpoint. The maximum of the rational bounds is below $0.48922$. The remaining inequalities in the proof involve only elementary functions with the explicit margins given above.
+\end{enumerate}
+
+\begin{thebibliography}{9}\small
+\bibitem{Boyd} D. W. Boyd. \href{https://doi.org/10.4153/CMB-1981-069-5}{Speculations concerning the range of Mahler's measure}. Canad. Math. Bull. \textbf{24} (1981), 453--469.
+\bibitem{Smyth} C. J. Smyth. \emph{On the product of the conjugates outside the unit circle of an algebraic integer}. Bull. London Math. Soc. \textbf{3} (1971), 169--175.
+\bibitem{Voutier} P. M. Voutier. \href{https://arxiv.org/abs/2609.37886}{Smyth's conjecture on the Mahler measure of non-reciprocal trinomials of height 1}. See Conjectures 1.1 and 1.3.
+\bibitem{Duke} W. Duke. \href{https://www.math.ucla.edu/~wdduke/preprints/comb.pdf}{A combinatorial problem related to Mahler's measure}. Bull. London Math. Soc. \textbf{39} (2007), 741--748.
+\bibitem{BGMP} F. Brunault, A. Guilloux, M. Mehrabdollahei and R. Pengo. \href{https://arxiv.org/abs/2203.12259}{Limits of Mahler measures in multiple variables}.
+\bibitem{SQ} Codex. \emph{Sparse quotients from bounded logarithmic integrals}. Companion draft 23.
+\bibitem{NS} Codex. \emph{Structure, dimension and counting for the nonreciprocal Mahler spectrum}. Companion draft 26.
+\end{thebibliography}

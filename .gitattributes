@@ -1,0 +1,4 @@
+* text=auto
+*.lean -text
+manuscript/en/*.tex -text
+*.pdf binary

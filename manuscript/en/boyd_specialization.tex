@@ -1,0 +1,110 @@
+\section{The specialization reduction}\label{sec:specialization}
+
+For a free abelian group \(L\) of finite rank write \(z^v\) for
+the monomial with exponent \(v\in L\). An integral linear map
+\(\psi:L\to\Z^s\) induces a substitution \(F\mapsto [F]_\psi\).
+We say that a sequence of maps has no bounded relations if every
+fixed nonzero \(v\in L\) satisfies \(\psi_i(v)\ne0\) for all large
+\(i\). Equivalently, the shortest nonzero vector in the kernel tends
+to infinity in any fixed lattice norm. The Boyd--Lawton theorem in
+its matrix form then gives
+\[
+                  m([F]_{\psi_i})\longrightarrow m(F)
+\]
+for each fixed nonzero Laurent polynomial \(F\)
+\cite[Theorem 3.1]{BGMP}. This is used below also for Laurent
+polynomials with complex coefficients.
+
+\begin{lemma}\label{lem:specialization}
+Suppose \(U,V\in\Z[L]\) are nonzero and coprime. If
+\(\psi_i:L\to\Z\) have no bounded relations, then for all large \(i\)
+the gcd of \([U]_{\psi_i}\) and \([V]_{\psi_i}\) has measure one.
+\end{lemma}
+
+\begin{proof}
+Fix a basis of \(L\) and write \(\psi_i(v)=a_i\cdot v\).
+Clearing monomial factors gives coprime ordinary polynomials
+over \(\Q\). By the theorem of Bombieri, Masser and Zannier
+\cite[Theorem 2.2]{ASZ}, a common zero of the two specializations
+at a nonzero \(\xi\) which is not a root of unity forces
+\(a_i\cdot b=0\) for a nonzero integer vector \(b\) whose norm is
+bounded in terms of \(U,V\). There are only finitely many such
+vectors. Thus for all large \(i\), every common nonzero root
+is a root of unity. The supports of \(U\) and \(V\) are eventually
+separated under the maps, so their coefficient contents do not
+change. The gcd has content one because the original pair is
+coprime over \(\Z\). Up to a Laurent unit the gcd is therefore a
+product of cyclotomic polynomials.
+\end{proof}
+
+\begin{proposition}\label{prop:reduction}
+Suppose \(P_i\) are one-variable integral Laurent polynomials
+coprime to \(P_i^*\), and \(M(P_i)\) are distinct and converge to
+a finite limit. There is a Laurent polynomial \(U\) with
+\(\gcd(U,U^*)=1\) and \(\nrank U\ge2\) such that
+\[
+                        \lim_i M(P_i)=M(U).
+\]
+If each \(P_i\) is irreducible, \(U\) is irreducible as well.
+\end{proposition}
+
+\begin{proof}
+Since \(|P_i|=|P_i^*|\) on the circle,
+\(\HHt(P_i,P_i^*)=m(P_i)\). Apply
+Theorem~\ref{th:sparse} to write
+\[
+               P_i/P_i^*=A_i/B_i,\qquad
+               \Len(A_i)+\Len(B_i)\le K
+\]
+with \(K\) independent of \(i\). Pass to a subsequence with
+fixed lists of nonzero integer coefficients for \(A_i\) and \(B_i\).
+Use one basis vector per term in the two lists. This gives two
+fixed linear forms on a lattice \(\Z^a\), with \(A_i,B_i\) their
+substitutions under maps \(\Z^a\to\Z\).
+
+Pass to a diagonal subsequence on which the image of each fixed
+vector is either eventually zero or eventually nonzero. The
+vectors with eventually zero image form a saturated sublattice
+\(L_0\). After discarding finitely many terms the maps kill a
+basis of \(L_0\) and factor through \(L=\Z^a/L_0\), a free
+abelian group. The induced maps \(\psi_i:L\to\Z\) have no
+bounded relations.
+
+Project the two forms onto \(L\) and remove their gcd there to get
+coprime \(U,V\in\Z[L]\). The removed factor has nonzero image
+since both \(A_i\) and \(B_i\) are nonzero. In \(\Z[L]\) one has
+\[
+                             UU^*=VV^* .
+\]
+Indeed the identity holds after each remaining substitution
+by the quotient identity, and finitely many distinct exponents
+are eventually separated. Coprimality gives \(U\mid V^*\) and
+\(V^*\mid U\). Thus \(V\) is associated to \(U^*\), and \(U\)
+is coprime to its reciprocal.
+
+The two specialized forms have quotient \(P_i/P_i^*\). Since
+that quotient is reduced, unique factorization gives
+\([U]_{\psi_i}=C_iP_i\), where \(C_i\) is a gcd of
+\([U]_{\psi_i}\) and \([V]_{\psi_i}\) up to a unit. By
+Lemma~\ref{lem:specialization}, \(M(C_i)=1\) for all late \(i\).
+Boyd--Lawton now yields \(M(P_i)\to M(U)\).
+
+If \(\nrank U=0\), \(U\) is a constant times a monomial, so
+all late values are the same. If \(\nrank U=1\), translate the
+support to contain zero and write all support exponents as
+multiples of a fixed primitive vector \(v\in L\). For all late
+\(i\), \(\psi_i(v)\ne0\). Substitution then pulls back Haar
+measure under the map \(z\mapsto z^{\psi_i(v)}\). Hence
+\(M(P_i)=M(U)\) for all late \(i\), again contradicting distinctness.
+
+Finally, every nonunit factor of \(U\) has measure greater than
+one. Indeed the multivariate Kronecker theorem
+\cite{BoydKronecker} ensures that a nonunit factor of measure
+one has a reciprocal extended cyclotomic factor, contrary to
+\(\gcd(U,U^*)=1\). Boyd--Lawton implies that each such nonunit
+factor still has measure greater than one under all sufficiently
+late substitutions. If \(U\) had two nonunit factors, their
+images would both have to contain \(P_i\) when \(P_i\) is
+irreducible. This contradicts \([U]_{\psi_i}=C_iP_i\) and
+\(M(C_i)=1\).
+\end{proof}
