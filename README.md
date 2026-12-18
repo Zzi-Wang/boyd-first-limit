@@ -35,6 +35,8 @@ python scripts/verify_first_limit.py
 
 部分核验在临时目录重编译 Lean 源码并逐模块重放内核检查，核对传递公理依赖。原稿用 [sources.json](first_limit_lean/sources.json) 固定字节版本。新排版的稿件沿用这些原稿的证明路线，原稿哈希用于复现所核验的版本。
 
+本次从源码编译并重放了 78 个 Lean 模块。2,375 个声明的传递公理依赖通过了白名单检查，允许的公理为 propext、Classical.choice 和 Quot.sound。[核验日志](first_limit_lean/verification.txt) 记录了模块哈希和内核重放结果。
+
 在 manuscript/en 目录用 TeX Live 和 Annals of Mathematics 的 aomart 文档类生成 PDF。
 
 ~~~
