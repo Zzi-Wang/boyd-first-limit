@@ -1,44 +1,52 @@
-# 不可约 Boyd 第一聚点猜想
+# The first limit point of Mahler measures of nonreciprocal irreducibles
 
-[黑白证明稿 PDF](manuscript/Boyd_First_Limit.pdf) · [LaTeX 主文件](manuscript/en/Boyd_First_Limit.tex) · [Lean 源码](first_limit_lean/)
+[Manuscript (PDF)](manuscript/Boyd_First_Limit.pdf) · [LaTeX source](manuscript/en/Boyd_First_Limit.tex) · [Lean source](first_limit_lean/)
 
-设 \(\mathcal S\) 是常数项非零的一元不可约非互反整系数多项式的 Mahler 测度集合。论文的主命题是
+Let $M$ denote the multiplicative Mahler measure. For $P\in\mathbb{Z}[z]$ of degree $d$ with $P(0)\ne 0$, write $P^{\mathrm{rev}}(z)=z^dP(z^{-1})$. Let $\mathcal S$ be the set of $M(P)$ for polynomials $P$ irreducible in $\mathbb{Z}[z]$ with $P(0)\ne 0$, $P^{\mathrm{rev}}\ne P$, and $P^{\mathrm{rev}}\ne -P$. The manuscript proves the irreducible form of Boyd's first-limit-point conjecture.
 
-\[
-  \min \mathcal S' = M(1+x+y)=1.38135644\ldots .
-\]
+$$
+\min \mathcal S' = M(1+x+y)=1.38135644\ldots ,
+$$
 
-证明稿合并第 23 稿的稀疏商论证、第 26 稿的关系格和专门化、第 27 稿的多变量下界和聚点构造。纸面证明引用 Bombieri–Masser–Zannier 的有限关系定理。该输入见 [Amoroso–Sombra–Zannier, Theorem 2.2](https://doi.org/10.1007/s00209-017-1860-9)。稿件尚待独立同行审查。
+where $\mathcal S'$ denotes the derived set of $\mathcal S$ in $\mathbb R$.
 
-## Lean 覆盖范围
+The proof combines the sparse quotient representation of Draft 23, the relation lattice and monomial specialization arguments of Draft 26, and the multivariate lower bound and trinomial sequence of Draft 27. The specialization step invokes the theorem of Bombieri, Masser, and Zannier on bounded relations at common non-torsion zeros. [Amoroso, Sombra, and Zannier, Theorem 2.2](https://doi.org/10.1007/s00209-017-1860-9)
 
-| 证明步骤 | Lean 位置 |
+The manuscript is pending independent peer review.
+
+## Scope of the Lean formalization
+
+| Proof component | Lean source |
 | --- | --- |
-| 第 23 稿的熵论证与有界长度商表示 | [D23Sparse.lean](first_limit_lean/D23Sparse.lean) 中的 Manuscript.D23.sparse |
-| 第 26 稿的系数列表、关系格及约化多项式对 | [D26SparseWords.lean](first_limit_lean/D26SparseWords.lean)、[RelationLattice.lean](first_limit_lean/RelationLattice.lean)、[D26LimitPair.lean](first_limit_lean/D26LimitPair.lean) |
-| 第 26 稿的专门化后测度收敛与低秩分支 | [D26BoydLawton.lean](first_limit_lean/D26BoydLawton.lean)、[D26SmallRank.lean](first_limit_lean/D26SmallRank.lean) |
-| 第 27 稿的方向引理、两层系数估计和多变量下界 | [D27Geo.lean](first_limit_lean/D27Geo.lean) 至 [D27Sharp.lean](first_limit_lean/D27Sharp.lean)，结论为 FirstLimit.multivariate_lower_bound |
-| 第 27 稿的不可约三项式序列和聚点存在性 | [D27Attainment.lean](first_limit_lean/D27Attainment.lean) 中的 FirstLimit.rho_mem_derivedSet |
-| 从有限关系条件归约到一元最小性 | [D27LimitReduction.lean](first_limit_lean/D27LimitReduction.lean) 中的 FirstLimit.torsion_specialization_of_finite_relations 和 FirstLimit.lower_bound_of_torsion_specialization |
+| Draft 23. Entropy argument and quotient representation with bounded total coefficient length | [Manuscript.D23.sparse](first_limit_lean/D23Sparse.lean#L11) |
+| Draft 26. Fixed coefficient lists, relation lattices, and reduced pairs of Laurent polynomials | [D26SparseWords.lean](first_limit_lean/D26SparseWords.lean), [RelationLattice.lean](first_limit_lean/RelationLattice.lean), and [D26LimitPair.lean](first_limit_lean/D26LimitPair.lean) |
+| Draft 26. Convergence of Mahler measures under monomial specialization and the low-rank cases | [D26BoydLawton.lean](first_limit_lean/D26BoydLawton.lean) and [D26SmallRank.lean](first_limit_lean/D26SmallRank.lean) |
+| Draft 27. Choice of a direction, estimates for the first two relevant coefficient layers, and the multivariate lower bound | [D27Geo.lean](first_limit_lean/D27Geo.lean) and [FirstLimit.multivariate_lower_bound](first_limit_lean/D27Sharp.lean#L752) |
+| Draft 27. An irreducible trinomial sequence exhibiting $M(1+x+y)$ as an accumulation point | [FirstLimit.rho_mem_derivedSet](first_limit_lean/D27Attainment.lean#L1790) |
+| Univariate lower bound conditional on the finite-relation hypothesis | [FirstLimit.torsion_specialization_of_finite_relations](first_limit_lean/D27LimitReduction.lean#L42) and [FirstLimit.lower_bound_of_torsion_specialization](first_limit_lean/D27LimitReduction.lean#L119) |
 
-一般维数下的 FirstLimit.FiniteRelationBound 仍待完成。现有代码包含二元结式情形、高度与次数比较，以及大指数时的低维截面分支。最终无附加假设的 FirstLimit.first_limit 尚未建立。聚点部分沿用纸面稿的三项式方法，在 \(n=6k\) 的子列上排除公共因子。Lean 使用了保留关键不等式的有理界，纸面稿的逼近式引用 Boyd 和 Duke。
+The finite-relation assertion in arbitrary dimension, [FirstLimit.FiniteRelationBound](first_limit_lean/D27LimitReduction.lean#L32), remains to be proved in Lean. The existing development includes the bivariate resultant case, a comparison between height and degree for isolated intersections, and a reduction to two-dimensional sections or translates for sufficiently large exponents. The unconditional least-element statement is formulated as [FirstLimit.FirstLimitStatement](first_limit_lean/FirstLimit.lean#L40).
 
-## 复核
+The formal proof that $M(1+x+y)$ is an accumulation point uses the subsequence $1+z+z^{6k}$, for which each trinomial is coprime to its reversal. The Lean coefficient estimates use explicit rational bounds. The manuscript cites the asymptotic formula of Boyd and Duke for the convergence of the trinomial measures.
 
-在仓库根目录使用 Python 3、Elan 和仓库锁定的 Lean 4.37.0 与 Mathlib 版本。
+## Reproducing the verification
 
-~~~
+Run the following commands from the repository root with Python 3 and Elan. The repository pins Lean 4.37.0 and its Mathlib dependency.
+
+```sh
 lake exe cache get
 lake env python first_limit_lean/verify.py --partial
 python scripts/verify_first_limit.py
-~~~
+```
 
-部分核验在临时目录重编译 Lean 源码并逐模块重放内核检查，核对传递公理依赖。原稿用 [sources.json](first_limit_lean/sources.json) 固定字节版本。新排版的稿件沿用这些原稿的证明路线，原稿哈希用于复现所核验的版本。
+The partial verification recompiles the Lean modules in a temporary directory, replays each module in the Lean kernel, and checks transitive axiom dependencies. The SHA-256 hashes in [sources.json](first_limit_lean/sources.json) identify the versions of the original drafts used for the verification.
 
-本次从源码编译并重放了 78 个 Lean 模块。2,375 个声明的传递公理依赖通过了白名单检查，允许的公理为 propext、Classical.choice 和 Quot.sound。[核验日志](first_limit_lean/verification.txt) 记录了模块哈希和内核重放结果。
+The recorded run recompiled and replayed 78 modules. The transitive axiom dependencies of 2,375 declarations were checked against the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`. The [verification log](first_limit_lean/verification.txt) records the source hashes and kernel replay results.
 
-在 manuscript/en 目录用 TeX Live 和 Annals of Mathematics 的 aomart 文档类生成 PDF。
+## Compiling the manuscript
 
-~~~
+Use TeX Live with the Annals of Mathematics document class `aomart`. Run the following command from `manuscript/en`.
+
+```sh
 latexmk -pdf Boyd_First_Limit.tex
-~~~
+```
